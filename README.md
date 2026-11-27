@@ -110,3 +110,4 @@ These are placeholders or assumptions. Edit them in `src/content/`:
 | Skill levels **[GUESS]** | `skills.json` → `level` on Node.js / Python | Node.js "intermediate", Python "beginner"; remove `level` to hide the tag |
 | Footer line **[GUESS]** | `site.json` → `footer.line` | "…with Next.js and lots of chai" |
 | Domain **[GUESS]** | `site.json` → `url` / `NEXT_PUBLIC_SITE_URL` | `https://adeelhaider.dev` |
+# protfolio
