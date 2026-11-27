@@ -1,0 +1,142 @@
+{
+  "url": "https://adeelhaider.dev",
+  "meta": {
+    "keywords": ["Adeel Haider", "Frontend Developer", "React Native Developer", "Next.js", "React", "TypeScript", "Portfolio", "Pakistan"],
+    "ogTagline": "React · Next.js · React Native · TypeScript"
+  },
+  "nav": {
+    "sections": [
+      { "id": "about", "label": "About" },
+      { "id": "skills", "label": "Skills" },
+      { "id": "experience", "label": "Experience" },
+      { "id": "projects", "label": "Projects" },
+      { "id": "contact", "label": "Contact" }
+    ],
+    "resumeShort": "Résumé",
+    "commandsLabel": "Commands",
+    "skipLink": "Skip to content"
+  },
+  "hero": {
+    "greeting": "Hey, I'm",
+    "wave": "👋",
+    "titlePrefix": "I'm a",
+    "primaryCta": "See my work",
+    "primaryCtaTarget": "projects",
+    "resumeCta": "Download résumé",
+    "scrollLabel": "Scroll",
+    "visual": {
+      "browserUrl": "adeelhaider.dev",
+      "appTitle": "Find your pup 🐶",
+      "stickers": ["<Figma → Code />", "★ App Store"]
+    }
+  },
+  "sections": {
+    "about": { "eyebrow": "About me", "title": "A developer who enjoys the craft" },
+    "skills": {
+      "eyebrow": "Skills",
+      "title": "Tools of the trade",
+      "description": "From Figma file to production on the web and in the app stores."
+    },
+    "experience": {
+      "eyebrow": "Experience",
+      "title": "Where I've been shipping",
+      "description": "Production work for an international client and fast-moving startups since 2023."
+    },
+    "projects": {
+      "eyebrow": "Selected work",
+      "title": "Things I've shipped",
+      "description": "Production apps and platforms, from AI legal tools to a marketplace live on both app stores."
+    },
+    "contact": {
+      "eyebrow": "Contact",
+      "title": "Let's build something fun together",
+      "description": "Have a role, a freelance project or just want to say hi? My inbox is open and I usually reply within a day."
+    }
+  },
+  "skills": {
+    "views": [
+      { "id": "all", "label": "All" },
+      { "id": "web", "label": "Web" },
+      { "id": "mobile", "label": "Mobile" }
+    ],
+    "otherTitle": "Also handy with",
+    "otherBlurb": "The everyday tools that keep projects moving."
+  },
+  "experience": {
+    "currentBadge": "Currently here",
+    "educationLabel": "Education"
+  },
+  "projects": {
+    "searchLabel": "Search projects by title, tag or tech",
+    "searchPlaceholder": "Search: Stripe, AI, Next.js…",
+    "sortLabel": "Sort projects",
+    "sortOptions": [
+      { "id": "featured", "label": "Featured first" },
+      { "id": "az", "label": "A–Z" }
+    ],
+    "featuredLabel": "Featured",
+    "cardCta": "View case study",
+    "emptyTitle": "No projects found. Try another filter 🐾",
+    "emptyCta": "Reset filters",
+    "roleLabel": "My role",
+    "platformLabel": "Platform",
+    "highlightsTitle": "Highlights",
+    "stackTitle": "Stack",
+    "backLabel": "All projects",
+    "nextLabel": "Next project",
+    "privateNote": "Private or internal project. Happy to walk you through it on a call.",
+    "platforms": { "web": "Web", "mobile": "Mobile", "both": "Mobile + Web" },
+    "links": {
+      "live": { "label": "Visit live site", "short": "Live" },
+      "appStore": { "label": "View on the App Store", "short": "App Store" },
+      "playStore": { "label": "Get it on Google Play", "short": "Google Play" },
+      "admin": { "label": "Open admin panel", "short": "Admin" }
+    }
+  },
+  "contact": {
+    "subjects": ["Job opportunity", "Freelance project", "Just saying hi"],
+    "fields": {
+      "name": { "label": "Name", "placeholder": "Jane Doe" },
+      "email": { "label": "Email", "placeholder": "jane@company.com" },
+      "subject": { "label": "Subject" },
+      "message": { "label": "Message", "placeholder": "Tell me a bit about your project or role…" }
+    },
+    "errors": {
+      "name": "Please tell me your name",
+      "email": "That email doesn't look right",
+      "subject": "Pick a subject",
+      "message": "A few more words, please (10+ characters)"
+    },
+    "submit": { "idle": "Send message", "loading": "Sending…", "success": "Sent!" },
+    "note": "No spam, ever. I'll only use your email to reply.",
+    "fallbackNote": "Form is offline. Email me at",
+    "toasts": {
+      "success": { "title": "Message sent! I'll reply soon", "description": "Thanks for reaching out 🙌" },
+      "fallback": { "title": "Email me directly", "description": "The contact form isn't set up yet. You can reach me by email." },
+      "error": { "title": "Message not sent", "description": "Please try again." },
+      "rateLimited": "Too many messages. Please try again in a little while."
+    },
+    "info": {
+      "emailLabel": "Email",
+      "locationLabel": "Location",
+      "timeLabel": "Local time",
+      "phoneLabel": "Phone",
+      "showPhone": "Show phone",
+      "responseLabel": "Response time",
+      "responseTime": "Usually within 24 hours",
+      "copied": "Copied!",
+      "awake": "online-ish ☀️",
+      "asleep": "probably asleep 😴"
+    }
+  },
+  "footer": {
+    "line": "Designed & built by Adeel Haider with Next.js and lots of chai",
+    "hint": "psst… try ⌘K"
+  },
+  "notFound": {
+    "eyebrow": "Error 404",
+    "title": "Out! You've been bowled 🏏",
+    "description": "This page doesn't exist. While you're here, how many runs can you score before you're out?",
+    "cta": "Back home"
+  }
+}

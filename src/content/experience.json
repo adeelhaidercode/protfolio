@@ -1,0 +1,45 @@
+{
+  "jobs": [
+    {
+      "company": "Thryve Tech",
+      "title": "React Native / Frontend Developer",
+      "start": "June 2025",
+      "end": "Present",
+      "current": true,
+      "highlights": [
+        "Builds high-performance React Native apps for iOS and Android with a focus on performance, usability and cross-platform consistency.",
+        "Integrates apps with FastAPI backend services; manages complex state with Redux Toolkit.",
+        "Built reusable, modular component libraries to speed up development.",
+        "Shipped real-time features: in-app chat and push notifications.",
+        "Solid API integration with loading states, error handling and secure data transactions.",
+        "Optimised performance (fewer re-renders, lazy loading, efficient state updates).",
+        "Owned releases to Google Play and the Apple App Store (builds, testing, compliance).",
+        "Works with backend developers and designers on end-to-end delivery."
+      ],
+      "tech": ["React Native", "Redux Toolkit", "FastAPI", "Push notifications", "App Store", "Google Play"]
+    },
+    {
+      "company": "Lexa Pvt Ltd",
+      "title": "Frontend Developer",
+      "start": "April 2023",
+      "end": "May 2025",
+      "current": false,
+      "highlights": [
+        "Led implementation of responsive, interactive web interfaces with cross-browser and cross-device compatibility.",
+        "Turned UX/UI prototypes into functional web and mobile apps.",
+        "Integrated RESTful APIs with backend developers.",
+        "Ran code reviews and kept code standards high.",
+        "Optimised for speed and scalability; set up performance monitoring; testing and debugging."
+      ],
+      "tech": ["React", "Next.js", "Redux", "REST APIs", "Tailwind CSS", "Figma"]
+    }
+  ],
+  "education": [
+    {
+      "school": "Government College University (GCU)",
+      "degree": "BS Computer Science",
+      "start": "2019",
+      "end": "2023"
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "filters": [
+    { "id": "all", "label": "All", "match": { "type": "all" } },
+    { "id": "web", "label": "Web", "match": { "type": "platform", "value": "web" } },
+    { "id": "mobile", "label": "Mobile", "match": { "type": "platform", "value": "mobile" } },
+    { "id": "ai", "label": "AI", "match": { "type": "tag", "value": "AI" } },
+    { "id": "payments", "label": "Payments", "match": { "type": "tag", "value": "Payments" } },
+    { "id": "realtime", "label": "Real-time", "match": { "type": "tag", "value": "Real-time" } }
+  ],
+  "items": [
+    {
+      "slug": "pawsure-ai",
+      "title": "Pawsure AI",
+      "tagline": "Multi-vendor dog marketplace app with an AI breed matchmaker",
+      "platform": "both",
+      "tags": ["React Native", "React", "AI", "Payments", "Real-time", "FastAPI"],
+      "role": "React Native developer (mobile app) + React admin panel",
+      "highlights": [
+        "Two-sided marketplace with separate Buyer and Seller dashboards and role-based access.",
+        "Integrated a Python/FastAPI backend built for high concurrency.",
+        "AI breed-matchmaking engine (OpenAI) that matches buyers' lifestyle to breeds.",
+        "Stripe multi-tier monetisation: pay-per-listing, monthly/annual subscriptions, breeder/trainer plans.",
+        "Live React admin panel for moderation, transactions and analytics.",
+        "Real-time chat, community feed and a Seller Wallet with payout tracking.",
+        "Published on the iOS App Store and Google Play."
+      ],
+      "stack": ["React Native", "React", "Redux Toolkit", "FastAPI", "OpenAI", "Stripe", "Push notifications"],
+      "links": {
+        "appStore": "https://apps.apple.com/ca/app/pawsure-ai/id6747051148",
+        "admin": "https://admin.pawsure.ca/",
+        "playStore": ""
+      },
+      "cover": "",
+      "emoji": "🐶",
+      "accentColor": "#F59E0B",
+      "featured": true
+    },
+    {
+      "slug": "calbar-bible",
+      "title": "CalBar Bible",
+      "tagline": "AI-driven legal education platform that grades bar-exam essays",
+      "platform": "web",
+      "tags": ["React", "AI", "Payments", "Dashboards"],
+      "role": "Frontend developer",
+      "highlights": [
+        "Frontend for an AI grading engine using IRAC and TISSUE rubrics to grade bar-exam essays instantly.",
+        "Dual student/admin portals with per-category scores, rewrite suggestions and side-by-side model-answer comparison.",
+        "PDF/DOCX uploads and a submission-history progress dashboard.",
+        "QA dashboard for legal pros to manage model answers, override AI scores and inspect score deltas.",
+        "GPT-4 chunked grading integration with complex loading states.",
+        "Stripe payment flows linked to submission access and subscriptions."
+      ],
+      "stack": ["React", "GPT-4", "Stripe", "REST APIs", "Dashboards"],
+      "links": { "live": "https://portal.calbarbible.com/" },
+      "cover": "",
+      "emoji": "⚖️",
+      "accentColor": "#2563EB",
+      "featured": true
+    },
+    {
+      "slug": "ethos-web",
+      "title": "Ethos (Web)",
+      "tagline": "AI fashion assistant that styles you without uploading a wardrobe",
+      "platform": "web",
+      "tags": ["Next.js", "Tailwind", "AI"],
+      "role": "Frontend developer",
+      "highlights": [
+        "AI outfit generation tailored to the user.",
+        "Body-shape calculator that feeds into recommendations.",
+        "Tinder-style outfit swiper for quick feedback.",
+        "Personalised recommendations and a curated shopping list, no wardrobe upload needed."
+      ],
+      "stack": ["Next.js", "Tailwind CSS", "TypeScript", "AI APIs"],
+      "links": { "live": "https://www.outfitbyethos.com/" },
+      "cover": "",
+      "emoji": "👗",
+      "accentColor": "#EC4899",
+      "featured": true
+    },
+    {
+      "slug": "ethos-mobile",
+      "title": "Ethos (Mobile)",
+      "tagline": "AI personal styling app with a digital closet",
+      "platform": "mobile",
+      "tags": ["React Native", "Redux", "Firebase", "AI"],
+      "role": "React Native developer",
+      "highlights": [
+        "Swipe-based onboarding quizzes to learn the user's style.",
+        "Interactive modals and smooth, native-feeling transitions.",
+        "Firebase authentication.",
+        "REST API integration for AI image generation.",
+        "Digital closet with outfits saved per occasion."
+      ],
+      "stack": ["React Native", "Redux", "Firebase Auth", "REST APIs"],
+      "links": {},
+      "cover": "",
+      "emoji": "👗",
+      "accentColor": "#EC4899",
+      "featured": false
+    },
+    {
+      "slug": "lexa",
+      "title": "Lexa",
+      "tagline": "Pakistan's first legal chatbot",
+      "platform": "web",
+      "tags": ["React", "Redux", "AI", "Performance"],
+      "role": "Frontend developer",
+      "highlights": [
+        "Complex React frontend architecture for a conversational legal assistant.",
+        "Code splitting and lazy loading for fast first loads.",
+        "Redux state management across chat, history and user flows.",
+        "Cross-browser user testing to keep the experience consistent."
+      ],
+      "stack": ["React", "Redux", "REST APIs", "Code splitting"],
+      "links": { "live": "https://www.lexa.lawyer/" },
+      "cover": "",
+      "emoji": "💬",
+      "accentColor": "#10B981",
+      "featured": false
+    },
+    {
+      "slug": "resume-finder",
+      "title": "Resume Finder",
+      "tagline": "AI HR tool for finding candidates by skill and experience",
+      "platform": "web",
+      "tags": ["React", "AI", "Search"],
+      "role": "Frontend developer",
+      "highlights": [
+        "Dynamic UI for AI-powered résumé filtering and querying.",
+        "Lets HR teams find candidates by skill and experience in seconds."
+      ],
+      "stack": ["React", "AI search", "REST APIs"],
+      "links": { "live": "" },
+      "cover": "",
+      "emoji": "🔎",
+      "accentColor": "#8B5CF6",
+      "featured": false
+    }
+  ]
+}

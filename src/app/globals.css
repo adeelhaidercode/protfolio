@@ -1,26 +1,504 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant retro (&:where(.retro, .retro *));
+
+/* ------------------------------------------------------------------ */
+/* Design tokens (spec §6.2)                                           */
+/* ------------------------------------------------------------------ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #fafaf7;
+  --surface: #ffffff;
+  --surface-2: #f2f1ec;
+  --text: #16161d;
+  --muted: #5b5b6b;
+  --border: #e6e4dd;
+  --primary: #6d4aff;
+  --on-primary: #ffffff;
+  --accent-1: #ff6b6b;
+  --accent-2: #ffc94d;
+  --accent-3: #2ec4b6;
+  /* Darker stops so gradient *text* keeps AA contrast on the light background */
+  --grad-text: linear-gradient(135deg, #6d4aff, #d63a5a, #b86a00, #6d4aff);
+  --grad: linear-gradient(135deg, var(--primary), var(--accent-1), var(--accent-2));
+  --glass: color-mix(in oklab, var(--surface) 72%, transparent);
+  --shadow-glow: 0 10px 30px -10px color-mix(in oklab, var(--primary) 35%, transparent);
+  --dot: color-mix(in oklab, var(--text) 14%, transparent);
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0b0b12;
+  --surface: #14141f;
+  --surface-2: #1c1c2a;
+  --text: #f3f3f7;
+  --muted: #a0a0b4;
+  --border: #2a2a3c;
+  --primary: #8b6cff;
+  /* White on #8B6CFF is only ~3.9:1, so dark mode uses dark text on primary */
+  --on-primary: #0b0b12;
+  --accent-1: #ff7a7a;
+  --accent-2: #ffd166;
+  --accent-3: #3ddccb;
+  --grad-text: linear-gradient(135deg, #8b6cff, #ff7a7a, #ffd166, #8b6cff);
+  --dot: color-mix(in oklab, var(--text) 12%, transparent);
+  color-scheme: dark;
+}
+
+/* Retro mode (Konami code). Sweetie-16 inspired 8-bit palette. */
+.retro {
+  --bg: #1a1c2c;
+  --surface: #29366f;
+  --surface-2: #333c57;
+  --text: #f4f4f4;
+  --muted: #c2c3c7;
+  --border: #566c86;
+  --primary: #41a6f6;
+  --on-primary: #1a1c2c;
+  --accent-1: #ef7d57;
+  --accent-2: #ffcd75;
+  --accent-3: #38b764;
+  --grad-text: linear-gradient(90deg, #ffcd75, #ef7d57, #41a6f6, #ffcd75);
+  --grad: linear-gradient(90deg, #41a6f6, #ef7d57, #ffcd75);
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-accent-1: var(--accent-1);
+  --color-accent-2: var(--accent-2);
+  --color-accent-3: var(--accent-3);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-face), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-pixel: var(--font-press-start), ui-monospace, monospace;
+
+  --radius-card: 24px;
+  --radius-input: 14px;
+
+  --shadow-glow: var(--shadow-glow);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 30%, transparent);
+  }
+  :focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  /* Smooth, cheap colour cross-fade when the theme changes (fallback for no View Transitions) */
+  html.theme-fade,
+  html.theme-fade *,
+  html.theme-fade *::before,
+  html.theme-fade *::after {
+    transition:
+      background-color 350ms ease,
+      border-color 350ms ease,
+      color 350ms ease,
+      fill 350ms ease !important;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Lenis recommended styles */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+/* ------------------------------------------------------------------ */
+/* Utilities                                                           */
+/* ------------------------------------------------------------------ */
+@utility container-page {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  @media (width >= 640px) {
+    padding-inline: 1.5rem;
+  }
+}
+
+@utility text-gradient {
+  background-image: var(--grad-text);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-gradient-brand {
+  background-image: var(--grad);
+}
+
+@utility glass {
+  background: var(--glass);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+}
+
+@utility dot-grid {
+  background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Keyframes (transform + opacity only)                                */
+/* ------------------------------------------------------------------ */
+@keyframes hue-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 300% 50%;
+  }
+}
+@keyframes wave {
+  0%,
+  60%,
+  100% {
+    transform: rotate(0deg);
+  }
+  10%,
+  30% {
+    transform: rotate(14deg);
+  }
+  20% {
+    transform: rotate(-8deg);
+  }
+  40% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+}
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+@keyframes blob-a {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(8%, -6%) scale(1.12);
+  }
+  66% {
+    transform: translate(-6%, 6%) scale(0.92);
+  }
+}
+@keyframes blob-b {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-10%, -8%) scale(1.15);
+  }
+}
+@keyframes marquee-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes marquee-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes scroll-dot {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes steam {
+  0% {
+    transform: translateY(4px) scaleY(0.8);
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-10px) scaleY(1.1);
+    opacity: 0;
+  }
+}
+@keyframes ping-soft {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  80%,
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+@keyframes sniff {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0);
+  }
+  25% {
+    transform: translateX(-6px) rotate(-3deg);
+  }
+  75% {
+    transform: translateX(6px) rotate(3deg);
+  }
+}
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  25% {
+    transform: rotate(-8deg);
+  }
+  75% {
+    transform: rotate(8deg);
+  }
+}
+
+.animate-hue {
+  animation: hue-shift 8s linear infinite;
+}
+.animate-wave {
+  display: inline-block;
+  transform-origin: 70% 70%;
+  animation: wave 2.2s ease-in-out 0.6s 1;
+}
+.animate-wave:hover {
+  animation: wave 1.6s ease-in-out infinite;
+}
+.animate-bob {
+  animation: bob 6s ease-in-out infinite;
+}
+.animate-blob-a {
+  animation: blob-a 18s ease-in-out infinite;
+}
+.animate-blob-b {
+  animation: blob-b 22s ease-in-out infinite;
+}
+.animate-scroll-dot {
+  animation: scroll-dot 1.8s ease-in-out infinite;
+}
+.animate-rise {
+  animation: rise-in 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.animate-ping-soft {
+  animation: ping-soft 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+.animate-sniff {
+  animation: sniff 1.4s ease-in-out infinite;
+}
+.hover-wiggle:hover {
+  animation: wiggle 400ms ease-in-out 2;
+}
+
+.marquee-track {
+  animation: marquee-left var(--marquee-duration, 40s) linear infinite;
+}
+.marquee-track[data-direction="right"] {
+  animation-name: marquee-right;
+}
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+.steam-line {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: bottom;
+}
+.chai:hover .steam-line,
+.chai:focus-visible .steam-line {
+  animation: steam 1.4s ease-out infinite;
+}
+.chai:hover .steam-line:nth-child(2) {
+  animation-delay: 0.25s;
+}
+.chai:hover .steam-line:nth-child(3) {
+  animation-delay: 0.5s;
+}
+
+/* ------------------------------------------------------------------ */
+/* Reduced motion: removes all non-essential motion (spec §7.3).       */
+/* data-reduced-motion is set by PrefsProvider from the OS setting or  */
+/* the command palette override.                                       */
+/* ------------------------------------------------------------------ */
+html[data-reduced-motion="true"] *,
+html[data-reduced-motion="true"] *::before,
+html[data-reduced-motion="true"] *::after {
+  animation-duration: 1ms !important;
+  animation-iteration-count: 1 !important;
+  scroll-behavior: auto !important;
+}
+html[data-reduced-motion="true"] .marquee-track,
+html[data-reduced-motion="true"] .animate-hue,
+html[data-reduced-motion="true"] .animate-bob,
+html[data-reduced-motion="true"] .animate-blob-a,
+html[data-reduced-motion="true"] .animate-blob-b,
+html[data-reduced-motion="true"] .animate-ping-soft,
+html[data-reduced-motion="true"] .animate-sniff,
+html[data-reduced-motion="true"] .animate-scroll-dot {
+  animation: none !important;
+}
+
+/* Custom cursor: hide the native cursor only while the custom one is active */
+html.has-custom-cursor,
+html.has-custom-cursor * {
+  cursor: none !important;
+}
+html.has-custom-cursor input,
+html.has-custom-cursor textarea,
+html.has-custom-cursor select {
+  cursor: text !important;
+}
+
+/* ------------------------------------------------------------------ */
+/* View Transitions: circular theme reveal                             */
+/* ------------------------------------------------------------------ */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* ------------------------------------------------------------------ */
+/* Retro mode extras                                                   */
+/* ------------------------------------------------------------------ */
+html.retro h1,
+html.retro h2,
+html.retro h3,
+html.retro h4,
+html.retro nav,
+html.retro button,
+html.retro .font-display,
+html.retro .retro-pixel {
+  font-family: var(--font-pixel) !important;
+  letter-spacing: 0 !important;
+  line-height: 1.4 !important;
+}
+html.retro h1 {
+  font-size: clamp(1.6rem, 6vw, 3.4rem) !important;
+}
+html.retro h2 {
+  font-size: clamp(1.25rem, 4vw, 2.2rem) !important;
+}
+html.retro h3 {
+  font-size: 1rem !important;
+}
+html.retro button {
+  font-size: 0.7rem !important;
+}
+html.retro body {
+  font-family: var(--font-mono);
+}
+html.retro *,
+html.retro *::before,
+html.retro *::after {
+  border-radius: 0 !important;
+}
+html.retro .glass {
+  backdrop-filter: none;
+  background: var(--surface);
+}
+html.retro body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.18) 3px,
+    rgba(0, 0, 0, 0) 4px
+  );
+  box-shadow: inset 0 0 160px rgba(0, 0, 0, 0.55);
 }
