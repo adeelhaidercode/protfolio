@@ -16,12 +16,6 @@ const views = site.skills.views;
 
 const relevant = (s: Skill, view: View) => view === "all" || s.platform === "both" || s.platform === view;
 
-// Deterministic "scatter" offsets so server and client render the same thing.
-const scatter = (i: number) => ({
-  x: ((i * 37) % 13) - 6,
-  y: ((i * 53) % 11) - 7,
-  rotate: ((i * 29) % 17) - 8,
-});
 
 export function Skills() {
   const [view, setView] = useState<View>("all");
@@ -102,7 +96,7 @@ function SkillCard({ group, view, index }: { group: SkillGroup; view: View; inde
         variants={{
           rest: { y: 0, opacity: 1 },
           dim: { y: 0, opacity: 0.55 },
-          hover: { y: -6, opacity: 1 },
+          hover: { y: -4, opacity: 1 },
         }}
         transition={spring}
         className="group h-full rounded-[var(--radius-card)] border border-border bg-surface p-6 transition-[border-color,box-shadow] duration-300 hover:border-primary/50 hover:shadow-glow"
@@ -120,24 +114,29 @@ function SkillCard({ group, view, index }: { group: SkillGroup; view: View; inde
         <ul className={cn("mt-6", wide
               ? cn("grid grid-cols-2 gap-3", group.skills.length === 4 ? "md:grid-cols-4" : "md:grid-cols-3")
               : "flex flex-wrap gap-2")}>
-          {group.skills.map((s, i) => {
+          {group.skills.map((s) => {
             const { Icon, color } = techIcons[s.icon];
             const on = relevant(s, view);
             const iconColor = color === "currentColor" ? "var(--text)" : color;
             return (
               <motion.li
                 key={s.name}
-                variants={{ rest: { x: 0, y: 0, rotate: 0 }, dim: { x: 0, y: 0, rotate: 0 }, hover: scatter(i + index * 7) }}
-                transition={{ type: "spring", stiffness: 300, damping: 12 }}
                 animate={{ opacity: on ? 1 : 0.3 }}
+                transition={{ duration: 0.25 }}
                 className={cn(
-                  "border border-border bg-surface-2 font-medium",
+                  // Calm per-item hover: a 2px lift, primary-tinted border, slightly brighter surface.
+                  "group/skill border border-border bg-surface-2 font-medium transition-[transform,border-color,background-color,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:border-primary/40 hover:bg-surface hover:shadow-sm",
                   wide
                     ? "flex flex-col items-start gap-3 rounded-2xl p-4 text-sm"
                     : "inline-flex items-center gap-2 rounded-full py-1.5 pr-3.5 pl-2 text-sm",
                 )}
               >
-                <span className={cn("grid place-items-center bg-surface", wide ? "size-10 rounded-xl" : "size-6 rounded-full")}>
+                <span
+                  className={cn(
+                    "grid place-items-center bg-surface transition-[transform,background-color] duration-200 ease-out group-hover/skill:scale-110 group-hover/skill:bg-primary/10",
+                    wide ? "size-10 rounded-xl" : "size-6 rounded-full",
+                  )}
+                >
                   <Icon className={wide ? "size-5" : "size-3.5"} style={{ color: iconColor }} aria-hidden />
                 </span>
                 <span className="leading-snug">{s.name}</span>
