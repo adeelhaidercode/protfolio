@@ -115,7 +115,9 @@ function SkillCard({ group, view, index }: { group: SkillGroup; view: View; inde
           </span>
         </div>
         {/* Wide cards show skills as tiles, narrow cards as chips. */}
-        <ul className={cn("mt-6", wide ? "grid grid-cols-2 gap-3 md:grid-cols-3" : "flex flex-wrap gap-2")}>
+        <ul className={cn("mt-6", wide
+              ? cn("grid grid-cols-2 gap-3", group.skills.length === 4 ? "md:grid-cols-4" : "md:grid-cols-3")
+              : "flex flex-wrap gap-2")}>
           {group.skills.map((s, i) => {
             const { Icon, color } = techIcons[s.icon];
             const on = relevant(s, view);
@@ -137,6 +139,16 @@ function SkillCard({ group, view, index }: { group: SkillGroup; view: View; inde
                   <Icon className={wide ? "size-5" : "size-3.5"} style={{ color: iconColor }} aria-hidden />
                 </span>
                 <span className="leading-snug">{s.name}</span>
+                {s.level && (
+                  <span
+                    className={cn(
+                      "rounded-full border border-border bg-surface px-2 py-0.5 text-[0.7rem] font-semibold text-muted",
+                      !wide && "-mr-1.5",
+                    )}
+                  >
+                    {site.skills.levels[s.level]}
+                  </span>
+                )}
                 {!on && <span className="sr-only">(not used for {view})</span>}
               </motion.li>
             );

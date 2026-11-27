@@ -99,7 +99,11 @@
       }
     ],
     "otherTitle": "Also handy with",
-    "otherBlurb": "The everyday tools that keep projects moving."
+    "otherBlurb": "The everyday tools that keep projects moving.",
+    "levels": {
+      "beginner": "Beginner",
+      "intermediate": "Intermediate"
+    }
   },
   "experience": {
     "currentBadge": "Currently here",

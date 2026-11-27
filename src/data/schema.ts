@@ -71,7 +71,15 @@ export const SkillsSchema = z.object({
       emoji: z.string(),
       blurb: z.string(),
       size: z.enum(["lg", "md"]),
-      skills: z.array(z.object({ name: z.string(), icon: IconKey, platform: PlatformSchema })),
+      skills: z.array(
+        z.object({
+          name: z.string(),
+          icon: IconKey,
+          platform: PlatformSchema,
+          /** Optional honest skill level, shown as a small tag. Omit for core skills. */
+          level: z.enum(["beginner", "intermediate"]).optional(),
+        }),
+      ),
     }),
   ),
   other: z.array(z.string()),
@@ -149,6 +157,7 @@ export const SiteSchema = z.object({
     views: z.array(z.object({ id: z.enum(["all", "web", "mobile"]), label: z.string() })),
     otherTitle: z.string(),
     otherBlurb: z.string(),
+    levels: z.object({ beginner: z.string(), intermediate: z.string() }),
   }),
   experience: z.object({ currentBadge: z.string(), educationLabel: z.string() }),
   projects: z.object({

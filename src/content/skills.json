@@ -7,12 +7,36 @@
       "blurb": "Fast, accessible interfaces with modern React.",
       "size": "lg",
       "skills": [
-        { "name": "React.js", "icon": "react", "platform": "both" },
-        { "name": "Next.js", "icon": "nextjs", "platform": "web" },
-        { "name": "TypeScript", "icon": "typescript", "platform": "both" },
-        { "name": "JavaScript", "icon": "javascript", "platform": "both" },
-        { "name": "HTML5", "icon": "html", "platform": "web" },
-        { "name": "CSS3", "icon": "css", "platform": "web" }
+        {
+          "name": "React.js",
+          "icon": "react",
+          "platform": "both"
+        },
+        {
+          "name": "Next.js",
+          "icon": "nextjs",
+          "platform": "web"
+        },
+        {
+          "name": "TypeScript",
+          "icon": "typescript",
+          "platform": "both"
+        },
+        {
+          "name": "JavaScript",
+          "icon": "javascript",
+          "platform": "both"
+        },
+        {
+          "name": "HTML5",
+          "icon": "html",
+          "platform": "web"
+        },
+        {
+          "name": "CSS3",
+          "icon": "css",
+          "platform": "web"
+        }
       ]
     },
     {
@@ -22,11 +46,31 @@
       "blurb": "Native-feeling iOS and Android apps, shipped to both stores.",
       "size": "md",
       "skills": [
-        { "name": "React Native (CLI)", "icon": "reactnative", "platform": "mobile" },
-        { "name": "React Native StyleSheet", "icon": "stylesheet", "platform": "mobile" },
-        { "name": "ScrollView / SafeAreaView", "icon": "layout", "platform": "mobile" },
-        { "name": "iOS deployment", "icon": "appstore", "platform": "mobile" },
-        { "name": "Android deployment", "icon": "googleplay", "platform": "mobile" }
+        {
+          "name": "React Native (CLI)",
+          "icon": "reactnative",
+          "platform": "mobile"
+        },
+        {
+          "name": "React Native StyleSheet",
+          "icon": "stylesheet",
+          "platform": "mobile"
+        },
+        {
+          "name": "ScrollView / SafeAreaView",
+          "icon": "layout",
+          "platform": "mobile"
+        },
+        {
+          "name": "iOS deployment",
+          "icon": "appstore",
+          "platform": "mobile"
+        },
+        {
+          "name": "Android deployment",
+          "icon": "googleplay",
+          "platform": "mobile"
+        }
       ]
     },
     {
@@ -36,10 +80,26 @@
       "blurb": "Predictable state and robust API integration.",
       "size": "md",
       "skills": [
-        { "name": "Redux Toolkit", "icon": "redux", "platform": "both" },
-        { "name": "REST APIs", "icon": "api", "platform": "both" },
-        { "name": "FastAPI integration", "icon": "fastapi", "platform": "both" },
-        { "name": "Firebase Auth", "icon": "firebase", "platform": "both" }
+        {
+          "name": "Redux Toolkit",
+          "icon": "redux",
+          "platform": "both"
+        },
+        {
+          "name": "REST APIs",
+          "icon": "api",
+          "platform": "both"
+        },
+        {
+          "name": "FastAPI integration",
+          "icon": "fastapi",
+          "platform": "both"
+        },
+        {
+          "name": "Firebase Auth",
+          "icon": "firebase",
+          "platform": "both"
+        }
       ]
     },
     {
@@ -49,11 +109,31 @@
       "blurb": "Pixel-accurate, responsive and cross-browser.",
       "size": "md",
       "skills": [
-        { "name": "Tailwind CSS", "icon": "tailwind", "platform": "web" },
-        { "name": "Bootstrap", "icon": "bootstrap", "platform": "web" },
-        { "name": "MUI", "icon": "mui", "platform": "web" },
-        { "name": "Responsive design", "icon": "responsive", "platform": "both" },
-        { "name": "Cross-browser compatibility", "icon": "browser", "platform": "web" }
+        {
+          "name": "Tailwind CSS",
+          "icon": "tailwind",
+          "platform": "web"
+        },
+        {
+          "name": "Bootstrap",
+          "icon": "bootstrap",
+          "platform": "web"
+        },
+        {
+          "name": "MUI",
+          "icon": "mui",
+          "platform": "web"
+        },
+        {
+          "name": "Responsive design",
+          "icon": "responsive",
+          "platform": "both"
+        },
+        {
+          "name": "Cross-browser compatibility",
+          "icon": "browser",
+          "platform": "web"
+        }
       ]
     },
     {
@@ -63,10 +143,26 @@
       "blurb": "Payments, AI and real-time features users love.",
       "size": "lg",
       "skills": [
-        { "name": "Stripe", "icon": "stripe", "platform": "both" },
-        { "name": "OpenAI / GPT-4", "icon": "openai", "platform": "both" },
-        { "name": "Push notifications", "icon": "bell", "platform": "mobile" },
-        { "name": "Real-time chat", "icon": "chat", "platform": "both" }
+        {
+          "name": "Stripe",
+          "icon": "stripe",
+          "platform": "both"
+        },
+        {
+          "name": "OpenAI / GPT-4",
+          "icon": "openai",
+          "platform": "both"
+        },
+        {
+          "name": "Push notifications",
+          "icon": "bell",
+          "platform": "mobile"
+        },
+        {
+          "name": "Real-time chat",
+          "icon": "chat",
+          "platform": "both"
+        }
       ]
     },
     {
@@ -76,15 +172,75 @@
       "blurb": "Design-to-code and a clean Git workflow.",
       "size": "md",
       "skills": [
-        { "name": "Git & GitHub", "icon": "github", "platform": "both" },
-        { "name": "Figma", "icon": "figma", "platform": "both" },
-        { "name": "Figma / AI-to-code", "icon": "sparkles", "platform": "both" }
+        {
+          "name": "Git & GitHub",
+          "icon": "github",
+          "platform": "both"
+        },
+        {
+          "name": "Figma",
+          "icon": "figma",
+          "platform": "both"
+        },
+        {
+          "name": "Figma / AI-to-code",
+          "icon": "sparkles",
+          "platform": "both"
+        }
+      ]
+    },
+    {
+      "id": "backend",
+      "title": "Backend basics",
+      "emoji": "🧩",
+      "blurb": "Growing my server-side skills: simple APIs, scripts and working closely with backend teams.",
+      "size": "md",
+      "skills": [
+        {
+          "name": "Node.js",
+          "icon": "nodejs",
+          "platform": "both",
+          "level": "intermediate"
+        },
+        {
+          "name": "Python",
+          "icon": "python",
+          "platform": "both",
+          "level": "beginner"
+        }
       ]
     }
   ],
-  "other": ["Microsoft Word", "Excel", "PowerPoint", "Outlook"],
+  "other": [
+    "Microsoft Word",
+    "Excel",
+    "PowerPoint",
+    "Outlook"
+  ],
   "marquee": [
-    ["react", "nextjs", "typescript", "javascript", "tailwind", "html", "css", "redux", "mui", "bootstrap"],
-    ["reactnative", "fastapi", "firebase", "stripe", "openai", "figma", "github", "appstore", "googleplay", "vercel"]
+    [
+      "react",
+      "nextjs",
+      "typescript",
+      "javascript",
+      "tailwind",
+      "html",
+      "css",
+      "redux",
+      "mui",
+      "bootstrap"
+    ],
+    [
+      "reactnative",
+      "fastapi",
+      "firebase",
+      "stripe",
+      "openai",
+      "figma",
+      "github",
+      "appstore",
+      "googleplay",
+      "vercel"
+    ]
   ]
 }

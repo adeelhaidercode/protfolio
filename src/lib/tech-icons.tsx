@@ -18,6 +18,8 @@ import {
   SiAppstore,
   SiGoogleplay,
   SiVercel,
+  SiNodedotjs,
+  SiPython,
 } from "react-icons/si";
 import {
   BrainCircuit,
@@ -63,6 +65,8 @@ const icons = {
   appstore: { label: "App Store", Icon: SiAppstore, color: "#0D96F6" },
   googleplay: { label: "Google Play", Icon: SiGoogleplay, color: "#34A853" },
   vercel: { label: "Vercel", Icon: SiVercel, color: "currentColor" },
+  nodejs: { label: "Node.js", Icon: SiNodedotjs, color: "#5FA04E" },
+  python: { label: "Python", Icon: SiPython, color: "#3776AB" },
   stylesheet: { label: "StyleSheet", Icon: Paintbrush, color: "#61DAFB" },
   layout: { label: "Layouts", Icon: PanelsTopLeft, color: "#8B6CFF" },
   api: { label: "REST APIs", Icon: Network, color: "#2EC4B6" },
