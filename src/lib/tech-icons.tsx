@@ -20,6 +20,8 @@ import {
   SiVercel,
   SiNodedotjs,
   SiPython,
+  SiClaude,
+  SiCursor,
 } from "react-icons/si";
 import {
   BrainCircuit,
@@ -67,6 +69,8 @@ const icons = {
   vercel: { label: "Vercel", Icon: SiVercel, color: "currentColor" },
   nodejs: { label: "Node.js", Icon: SiNodedotjs, color: "#5FA04E" },
   python: { label: "Python", Icon: SiPython, color: "#3776AB" },
+  claude: { label: "Claude Code", Icon: SiClaude, color: "#D97757" },
+  cursor: { label: "Cursor", Icon: SiCursor, color: "currentColor" },
   stylesheet: { label: "StyleSheet", Icon: Paintbrush, color: "#61DAFB" },
   layout: { label: "Layouts", Icon: PanelsTopLeft, color: "#8B6CFF" },
   api: { label: "REST APIs", Icon: Network, color: "#2EC4B6" },

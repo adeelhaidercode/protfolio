@@ -3,7 +3,12 @@
   "firstName": "Adeel",
   "initials": "AH",
   "role": "Frontend & React Native Developer",
-  "titles": ["Frontend Developer", "React Native Developer", "Figma-to-Code Translator", "Next.js Enthusiast"],
+  "titles": [
+    "Frontend Developer",
+    "React Native Developer",
+    "Figma-to-Code Translator",
+    "Next.js Enthusiast"
+  ],
   "location": "Lahore, Pakistan",
   "country": "PK",
   "timeZone": "Asia/Karachi",
@@ -14,27 +19,77 @@
   "linkedin": "",
   "availability": "Open to opportunities",
   "available": true,
-  "languages": ["English", "Urdu"],
-  "interests": ["Cricket", "Gaming"],
+  "languages": [
+    "English",
+    "Urdu"
+  ],
+  "interests": [
+    "Cricket",
+    "Gaming"
+  ],
   "shortBio": "I build fast, beautiful, user-centric apps for web and mobile with React, Next.js and React Native, from Figma file to App Store.",
   "about": [
     "I'm a Computer Science graduate from GC University who specialises in frontend and mobile development.",
     "Since 2023 I've shipped production products for an international client and fast-moving startups: AI legal platforms, an AI fashion stylist, and a multi-vendor marketplace app live on both the App Store and Google Play.",
+    "I don't stop at the UI: I also manage the backends of projects like Pawsure AI and CalBar Bible, working in Python and Node.js with AI tools such as Claude Code and Cursor.",
     "I care about pixel-accurate UI, smooth performance and clean, reusable code. Outside of code you'll find me watching cricket or gaming."
   ],
   "photo": "",
-  "knowsAbout": ["React", "Next.js", "React Native", "TypeScript", "Tailwind CSS", "Redux Toolkit", "Frontend development", "Mobile development"],
+  "knowsAbout": [
+    "React",
+    "Next.js",
+    "React Native",
+    "TypeScript",
+    "Tailwind CSS",
+    "Redux Toolkit",
+    "Frontend development",
+    "Mobile development",
+    "Node.js",
+    "Python",
+    "FastAPI",
+    "AI-assisted development",
+    "Claude Code",
+    "Cursor"
+  ],
   "stats": [
-    { "value": 3, "suffix": "+", "label": "Years building for the web & mobile" },
-    { "value": 6, "suffix": "", "label": "Production projects shipped" },
-    { "value": 2, "suffix": "", "label": "App stores (iOS + Android)" },
-    { "value": 2, "suffix": "", "label": "Companies" }
+    {
+      "value": 3,
+      "suffix": "+",
+      "label": "Years building for the web & mobile"
+    },
+    {
+      "value": 6,
+      "suffix": "",
+      "label": "Production projects shipped"
+    },
+    {
+      "value": 2,
+      "suffix": "",
+      "label": "App stores (iOS + Android)"
+    },
+    {
+      "value": 2,
+      "suffix": "",
+      "label": "Companies"
+    }
   ],
   "funFacts": [
-    { "emoji": "🏏", "label": "Cricket fan" },
-    { "emoji": "🎮", "label": "Gamer" },
-    { "emoji": "🗣️", "label": "English & Urdu" },
-    { "emoji": "🎓", "label": "GCU CS '23" }
+    {
+      "emoji": "🏏",
+      "label": "Cricket fan"
+    },
+    {
+      "emoji": "🎮",
+      "label": "Gamer"
+    },
+    {
+      "emoji": "🗣️",
+      "label": "English & Urdu"
+    },
+    {
+      "emoji": "🎓",
+      "label": "GCU CS '23"
+    }
   ],
   "resumes": [
     {

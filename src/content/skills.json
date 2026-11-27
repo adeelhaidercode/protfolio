@@ -191,9 +191,9 @@
     },
     {
       "id": "backend",
-      "title": "Backend basics",
+      "title": "Backend",
       "emoji": "🧩",
-      "blurb": "Growing my server-side skills: simple APIs, scripts and working closely with backend teams.",
+      "blurb": "I manage the backends of my own projects (Pawsure AI, CalBar Bible) in Python and Node.js, moving fast with AI tools.",
       "size": "md",
       "skills": [
         {
@@ -207,6 +207,40 @@
           "icon": "python",
           "platform": "both",
           "level": "beginner"
+        },
+        {
+          "name": "FastAPI",
+          "icon": "fastapi",
+          "platform": "both"
+        },
+        {
+          "name": "REST API design",
+          "icon": "api",
+          "platform": "both"
+        }
+      ]
+    },
+    {
+      "id": "ai-tools",
+      "title": "AI-assisted development",
+      "emoji": "🤖",
+      "blurb": "Claude Code and Cursor are part of my daily workflow for building, debugging and shipping across frontend and backend.",
+      "size": "md",
+      "skills": [
+        {
+          "name": "Claude Code",
+          "icon": "claude",
+          "platform": "both"
+        },
+        {
+          "name": "Cursor",
+          "icon": "cursor",
+          "platform": "both"
+        },
+        {
+          "name": "AI pair programming",
+          "icon": "sparkles",
+          "platform": "both"
         }
       ]
     }
@@ -232,15 +266,18 @@
     ],
     [
       "reactnative",
+      "nodejs",
+      "python",
       "fastapi",
       "firebase",
       "stripe",
       "openai",
+      "claude",
+      "cursor",
       "figma",
       "github",
       "appstore",
-      "googleplay",
-      "vercel"
+      "googleplay"
     ]
   ]
 }

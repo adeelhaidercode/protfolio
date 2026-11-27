@@ -109,5 +109,7 @@ These are placeholders or assumptions. Edit them in `src/content/`:
 | Project roles **[GUESS]** | `projects.json` → `role` | e.g. "Frontend developer" |
 | Phone shown publicly? **[GUESS]** | `profile.json` → `phone` | behind a "Show phone" button; set `""` to remove |
 | Availability badge **[GUESS]** | `profile.json` → `availability` | "Open to opportunities" |
+| Backend wording **[GUESS]** | `projects.json` → Pawsure AI / CalBar Bible `role`, `highlights`, `stack` | generic "manage the backend" lines; add specifics (and CalBar's backend language) if you like |
+| Skill levels **[GUESS]** | `skills.json` → `level` on Node.js / Python | Node.js "intermediate", Python "beginner"; remove `level` to hide the tag |
 | Footer line **[GUESS]** | `site.json` → `footer.line` | "…with Next.js and lots of chai" |
 | Domain **[GUESS]** | `site.json` → `url` / `NEXT_PUBLIC_SITE_URL` | `https://adeelhaider.dev` |
