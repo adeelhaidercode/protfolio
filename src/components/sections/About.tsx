@@ -55,18 +55,19 @@ export function About() {
 function Avatar() {
   return (
     <div className="group relative">
-      <div className="relative rotate-[-4deg] rounded-[2rem] border-[10px] border-surface bg-surface shadow-2xl ring-1 ring-border transition-transform duration-500 group-hover:rotate-[3deg] group-hover:scale-[1.02]">
+      <div className="relative rotate-[-2deg] rounded-[2rem] border-[10px] border-surface bg-surface shadow-2xl ring-1 ring-border transition-transform duration-500 group-hover:rotate-[1.5deg] group-hover:scale-[1.02]">
         {profile.photo ? (
           <Image
             src={profile.photo}
             alt={`Portrait of ${profile.name}`}
-            width={360}
-            height={420}
-            className="aspect-[6/7] w-64 rounded-[1.4rem] object-cover sm:w-72"
+            width={832}
+            height={970}
+            priority={false}
+            className="aspect-[6/7] w-64 rounded-[1.4rem] object-cover object-top sm:w-72"
             sizes="(min-width: 640px) 288px, 256px"
           />
         ) : (
-          // [TODO] Replace with a real photo by setting "photo" in src/content/profile.json.
+          // Fallback when "photo" in src/content/profile.json is empty.
           <div
             role="img"
             aria-label={`${profile.name} initials avatar`}

@@ -95,15 +95,11 @@ These are placeholders or assumptions. Edit them in `src/content/`:
 
 | Item | Where | Current value |
 |---|---|---|
-| GitHub URL **[TODO]** | `profile.json` → `github` | empty (hidden) |
-| LinkedIn URL **[TODO]** | `profile.json` → `linkedin` | empty (hidden) |
-| Profile photo **[TODO]** | `profile.json` → `photo` | initials avatar |
 | Project screenshots **[TODO]** | `projects.json` → `cover` | generated placeholders |
 | Pawsure AI Google Play link **[TODO]** | `projects.json` → `playStore` | empty (hidden) |
 | Resume Finder link **[TODO]** | `projects.json` → `live` | empty (hidden) |
 | Ethos (Mobile) store links **[TODO]** | `projects.json` → `links` | none |
 | Resend sender domain **[TODO]** | `CONTACT_FROM_EMAIL` env var | Resend test sender |
-| City **[GUESS]** | `profile.json` → `location` | "Lahore, Pakistan" |
 | Job titles **[GUESS]** | `experience.json` → `title` | "React Native / Frontend Developer", "Frontend Developer" |
 | Experience tech chips **[GUESS]** | `experience.json` → `tech` | derived from the bullet points |
 | Project roles **[GUESS]** | `projects.json` → `role` | e.g. "Frontend developer" |

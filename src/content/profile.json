@@ -15,8 +15,8 @@
   "timeZoneLabel": "Pakistan (PKT)",
   "email": "adeelhaider1541@gmail.com",
   "phone": "+92 305 1751212",
-  "github": "",
-  "linkedin": "",
+  "github": "https://github.com/adeelhaidercode",
+  "linkedin": "https://www.linkedin.com/in/adeelhaider-dev",
   "availability": "Open to opportunities",
   "available": true,
   "languages": [
@@ -34,7 +34,7 @@
     "I don't stop at the UI: I also manage the backends of projects like Pawsure AI and CalBar Bible, working in Python and Node.js with AI tools such as Claude Code and Cursor.",
     "I care about pixel-accurate UI, smooth performance and clean, reusable code. Outside of code you'll find me watching cricket or gaming."
   ],
-  "photo": "",
+  "photo": "/profile.jpg",
   "knowsAbout": [
     "React",
     "Next.js",

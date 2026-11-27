@@ -15,6 +15,17 @@ export default async function OpengraphImage() {
     readFile(join(fontDir, "space-grotesk-latin-700-normal.woff")),
     readFile(join(fontDir, "space-grotesk-latin-500-normal.woff")),
   ]);
+  // Profile photo from public/ (set "photo" in src/content/profile.json).
+  let photo: string | null = null;
+  if (profile.photo) {
+    try {
+      const buf = await readFile(join(process.cwd(), "public", profile.photo.replace(/^\//, "")));
+      const type = profile.photo.endsWith(".png") ? "image/png" : "image/jpeg";
+      photo = `data:${type};base64,${buf.toString("base64")}`;
+    } catch {
+      photo = null;
+    }
+  }
 
   return new ImageResponse(
     (
@@ -57,10 +68,29 @@ export default async function OpengraphImage() {
           <div style={{ fontSize: 28, fontWeight: 500, color: "#A0A0B4" }}>{site.url.replace(/^https?:\/\//, "")}</div>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column" }}>
+        {photo && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={photo}
+            alt=""
+            width={340}
+            height={396}
+            style={{
+              position: "absolute",
+              right: 72,
+              top: 117,
+              borderRadius: 32,
+              border: "8px solid #1C1C2A",
+              objectFit: "cover",
+              objectPosition: "top",
+            }}
+          />
+        )}
+
+        <div style={{ display: "flex", flexDirection: "column", maxWidth: photo ? 680 : 1056 }}>
           <div
             style={{
-              fontSize: 112,
+              fontSize: photo ? 96 : 112,
               fontWeight: 700,
               letterSpacing: -4,
               lineHeight: 1,
@@ -71,7 +101,7 @@ export default async function OpengraphImage() {
           >
             {profile.name}
           </div>
-          <div style={{ fontSize: 46, marginTop: 24, fontWeight: 700 }}>{profile.role}</div>
+          <div style={{ fontSize: photo ? 36 : 46, marginTop: 24, fontWeight: 700 }}>{profile.role}</div>
           <div style={{ fontSize: 28, marginTop: 18, fontWeight: 500, color: "#A0A0B4" }}>{site.meta.ogTagline}</div>
         </div>
       </div>
