@@ -1,7 +1,8 @@
 import experienceJson from "@/content/experience.json";
-import { ExperienceSchema, parseContent } from "./schema";
+import type { ExperienceContent } from "./schema";
 
-const data = parseContent(ExperienceSchema, experienceJson, "experience.json");
+/** Work history from src/content/experience.json (validated at build time by data/validate.ts). */
+const data = experienceJson as unknown as ExperienceContent;
 
 export const experience = data.jobs;
 export const education = data.education;

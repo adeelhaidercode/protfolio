@@ -11,7 +11,7 @@ export function About() {
     <Section id="about" labelledBy="about-title">
       <SectionHeading id="about-title" {...site.sections.about} />
 
-      <div className="grid items-center gap-14 lg:grid-cols-[0.8fr_1.2fr]">
+      <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-[0.8fr_1.2fr]">
         <Reveal className="flex justify-center">
           <RevealItem>
             <Avatar />

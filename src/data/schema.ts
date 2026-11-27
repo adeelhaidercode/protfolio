@@ -201,9 +201,23 @@ export const SiteSchema = z.object({
       asleep: z.string(),
     }),
   }),
-  footer: z.object({ line: z.string(), hint: z.string() }),
+  footer: z.object({
+    line: z.string(),
+    hint: z.string(),
+    navigateTitle: z.string(),
+    connectTitle: z.string(),
+    backToTop: z.string(),
+    soundOn: z.string(),
+    soundOff: z.string(),
+  }),
   notFound: z.object({ eyebrow: z.string(), title: z.string(), description: z.string(), cta: z.string() }),
 });
+
+export type SiteContent = z.input<typeof SiteSchema>;
+export type ProfileContent = z.input<typeof ProfileSchema>;
+export type ExperienceContent = z.input<typeof ExperienceSchema>;
+export type SkillsContent = z.input<typeof SkillsSchema>;
+export type ProjectsContent = z.input<typeof ProjectsSchema>;
 
 /** Parses JSON content and throws a readable error naming the file and the bad fields. */
 export function parseContent<T extends z.ZodType>(schema: T, data: unknown, file: string): z.output<T> {

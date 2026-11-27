@@ -1,22 +1,27 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { Mail, Rocket, Volume2, VolumeX } from "lucide-react";
 import { SiGithub } from "react-icons/si";
 import { FaLinkedin } from "react-icons/fa6";
-import { profile } from "@/data/profile";
+import { profile, resumes, sections } from "@/data/profile";
 import { site } from "@/data/site";
 import { usePrefs } from "@/components/providers/PrefsProvider";
 import { useCommandPalette } from "@/components/providers/CommandPaletteProvider";
 import { fireEgg } from "@/lib/eggs";
 import { playSound } from "@/lib/sound";
+import { trackResume } from "@/lib/actions";
 import { scrollToId } from "@/lib/utils";
 
 export function Footer() {
   const { sound, toggleSound } = usePrefs();
   const { setOpen } = useCommandPalette();
+  const pathname = usePathname();
   const year = new Date().getFullYear();
+  const f = site.footer;
 
   const socials = [
     { label: "Email", href: `mailto:${profile.email}`, Icon: Mail },
@@ -24,16 +29,18 @@ export function Footer() {
     profile.linkedin ? { label: "LinkedIn", href: profile.linkedin, Icon: FaLinkedin } : null,
   ].filter(Boolean) as { label: string; href: string; Icon: React.ComponentType<{ className?: string }> }[];
 
+  const linkClass = "text-muted transition-colors hover:text-text";
+
   return (
     <footer className="relative border-t border-border bg-surface/60">
-      <div className="container-page flex flex-col gap-10 py-14 md:flex-row md:items-end md:justify-between">
-        <div className="max-w-md">
+      <div className="container-page grid grid-cols-1 gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_auto]">
+        <div className="max-w-sm">
           <p className="font-display text-2xl font-bold">
             {profile.name}
             <span className="text-primary">.</span>
           </p>
-          <p className="mt-3 flex flex-wrap items-center gap-2 text-muted">
-            {site.footer.line} <ChaiCup />
+          <p className="mt-3 text-muted">
+            {f.line} <ChaiCup />
           </p>
           <ul className="mt-6 flex gap-2">
             {socials.map(({ label, href, Icon }) => (
@@ -52,7 +59,56 @@ export function Footer() {
           </ul>
         </div>
 
-        <div className="flex items-center gap-3">
+        <nav aria-label="Footer">
+          <h2 className="font-mono text-xs font-semibold tracking-wider text-muted uppercase">{f.navigateTitle}</h2>
+          <ul className="mt-4 space-y-2.5">
+            {sections.map((s) => (
+              <li key={s.id}>
+                <Link
+                  href={`/#${s.id}`}
+                  className={linkClass}
+                  onClick={(e) => {
+                    if (pathname === "/") {
+                      e.preventDefault();
+                      scrollToId(s.id);
+                    }
+                  }}
+                >
+                  {s.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div>
+          <h2 className="font-mono text-xs font-semibold tracking-wider text-muted uppercase">{f.connectTitle}</h2>
+          <ul className="mt-4 space-y-2.5">
+            <li>
+              <a href={`mailto:${profile.email}`} className={linkClass}>
+                {profile.email}
+              </a>
+            </li>
+            {socials
+              .filter((s) => s.href.startsWith("http"))
+              .map((s) => (
+                <li key={s.label}>
+                  <a href={s.href} target="_blank" rel="noreferrer" className={linkClass}>
+                    {s.label}
+                  </a>
+                </li>
+              ))}
+            {resumes.map((r) => (
+              <li key={r.id}>
+                <a href={r.href} download onClick={() => trackResume(r)} className={linkClass}>
+                  {r.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="flex items-start gap-3 lg:justify-end">
           <button
             type="button"
             onClick={() => {
@@ -60,25 +116,27 @@ export function Footer() {
               if (!sound) window.setTimeout(() => playSound("pop"), 30);
             }}
             aria-pressed={sound}
-            className="inline-flex h-11 items-center gap-2 rounded-full border border-border bg-surface px-4 text-sm font-semibold transition hover:border-primary"
+            className="inline-flex h-11 items-center gap-2 rounded-full border border-border bg-surface px-4 text-sm font-semibold whitespace-nowrap transition hover:border-primary"
           >
             {sound ? <Volume2 className="size-4" aria-hidden /> : <VolumeX className="size-4" aria-hidden />}
-            Sound {sound ? "on" : "off"}
+            {sound ? f.soundOn : f.soundOff}
           </button>
-          <RocketButton />
+          <RocketButton label={f.backToTop} />
         </div>
       </div>
 
-      <div className="container-page flex flex-col items-center justify-between gap-3 border-t border-border py-6 text-sm text-muted sm:flex-row">
-        <p>
-          © {year} {profile.name}
-        </p>
-        <p className="flex items-center gap-3">
-          <button type="button" onClick={() => setOpen(true)} className="rounded font-mono text-xs hover:text-text">
-            {site.footer.hint}
-          </button>
-          <CricketBat />
-        </p>
+      <div className="container-page">
+        <div className="flex flex-col items-center justify-between gap-3 border-t border-border py-6 text-sm text-muted sm:flex-row">
+          <p>
+            © {year} {profile.name}
+          </p>
+          <p className="flex items-center gap-3">
+            <button type="button" onClick={() => setOpen(true)} className="rounded font-mono text-xs hover:text-text">
+              {f.hint}
+            </button>
+            <CricketBat />
+          </p>
+        </div>
       </div>
     </footer>
   );
@@ -87,8 +145,8 @@ export function Footer() {
 /** ☕ The chai cup: steam rises on hover. */
 function ChaiCup() {
   return (
-    <span className="chai inline-flex" tabIndex={0} role="img" aria-label="cup of chai">
-      <svg viewBox="0 0 32 32" className="size-7" aria-hidden>
+    <span className="chai inline-flex align-middle" tabIndex={0} role="img" aria-label="cup of chai">
+      <svg viewBox="0 0 32 32" className="-mt-1 size-6" aria-hidden>
         <g className="text-muted" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" fill="none">
           <path className="steam-line" d="M11 9c-1.5-1.5 1.5-2.5 0-4" />
           <path className="steam-line" d="M15 9c-1.5-1.5 1.5-2.5 0-4" />
@@ -121,7 +179,7 @@ function CricketBat() {
 }
 
 /** 🚀 Back-to-top rocket that launches with a smoke trail. */
-function RocketButton() {
+function RocketButton({ label }: { label: string }) {
   const { reducedMotion } = usePrefs();
   const [launching, setLaunching] = useState(false);
 
@@ -137,7 +195,7 @@ function RocketButton() {
     <button
       type="button"
       onClick={launch}
-      aria-label="Back to top"
+      aria-label={label}
       className="relative grid size-11 place-items-center rounded-full bg-primary text-on-primary transition hover:shadow-glow"
     >
       <motion.span

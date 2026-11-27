@@ -1,9 +1,10 @@
 import profileJson from "@/content/profile.json";
-import { ProfileSchema, parseContent } from "./schema";
+import type { ProfileContent } from "./schema";
 import { site } from "./site";
 
-export const profile = parseContent(ProfileSchema, profileJson, "profile.json");
-export type Profile = typeof profile;
+/** Profile from src/content/profile.json (validated at build time by data/validate.ts). */
+export const profile = profileJson as unknown as ProfileContent;
+export type Profile = ProfileContent;
 
 export const stats = profile.stats;
 export const funFacts = profile.funFacts;

@@ -147,7 +147,7 @@ export function Projects() {
       </p>
 
       <LayoutGroup>
-        <motion.ul layout className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <motion.ul layout className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence mode="popLayout">
             {visible.map((p) => (
               <ProjectCard key={p.slug} project={p} />

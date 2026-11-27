@@ -1,5 +1,6 @@
 import siteJson from "@/content/site.json";
-import { SiteSchema, parseContent } from "./schema";
+import type { SiteContent } from "./schema";
 
-export const site = parseContent(SiteSchema, siteJson, "site.json");
-export type Site = typeof site;
+/** Site copy from src/content/site.json (validated at build time by data/validate.ts). */
+export const site = siteJson as unknown as SiteContent;
+export type Site = SiteContent;

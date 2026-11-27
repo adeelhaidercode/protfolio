@@ -1,16 +1,40 @@
 {
   "url": "https://adeelhaider.dev",
   "meta": {
-    "keywords": ["Adeel Haider", "Frontend Developer", "React Native Developer", "Next.js", "React", "TypeScript", "Portfolio", "Pakistan"],
+    "keywords": [
+      "Adeel Haider",
+      "Frontend Developer",
+      "React Native Developer",
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Portfolio",
+      "Pakistan"
+    ],
     "ogTagline": "React · Next.js · React Native · TypeScript"
   },
   "nav": {
     "sections": [
-      { "id": "about", "label": "About" },
-      { "id": "skills", "label": "Skills" },
-      { "id": "experience", "label": "Experience" },
-      { "id": "projects", "label": "Projects" },
-      { "id": "contact", "label": "Contact" }
+      {
+        "id": "about",
+        "label": "About"
+      },
+      {
+        "id": "skills",
+        "label": "Skills"
+      },
+      {
+        "id": "experience",
+        "label": "Experience"
+      },
+      {
+        "id": "projects",
+        "label": "Projects"
+      },
+      {
+        "id": "contact",
+        "label": "Contact"
+      }
     ],
     "resumeShort": "Résumé",
     "commandsLabel": "Commands",
@@ -27,11 +51,17 @@
     "visual": {
       "browserUrl": "adeelhaider.dev",
       "appTitle": "Find your pup 🐶",
-      "stickers": ["<Figma → Code />", "★ App Store"]
+      "stickers": [
+        "<Figma → Code />",
+        "★ App Store"
+      ]
     }
   },
   "sections": {
-    "about": { "eyebrow": "About me", "title": "A developer who enjoys the craft" },
+    "about": {
+      "eyebrow": "About me",
+      "title": "A developer who enjoys the craft"
+    },
     "skills": {
       "eyebrow": "Skills",
       "title": "Tools of the trade",
@@ -55,9 +85,18 @@
   },
   "skills": {
     "views": [
-      { "id": "all", "label": "All" },
-      { "id": "web", "label": "Web" },
-      { "id": "mobile", "label": "Mobile" }
+      {
+        "id": "all",
+        "label": "All"
+      },
+      {
+        "id": "web",
+        "label": "Web"
+      },
+      {
+        "id": "mobile",
+        "label": "Mobile"
+      }
     ],
     "otherTitle": "Also handy with",
     "otherBlurb": "The everyday tools that keep projects moving."
@@ -71,8 +110,14 @@
     "searchPlaceholder": "Search: Stripe, AI, Next.js…",
     "sortLabel": "Sort projects",
     "sortOptions": [
-      { "id": "featured", "label": "Featured first" },
-      { "id": "az", "label": "A–Z" }
+      {
+        "id": "featured",
+        "label": "Featured first"
+      },
+      {
+        "id": "az",
+        "label": "A–Z"
+      }
     ],
     "featuredLabel": "Featured",
     "cardCta": "View case study",
@@ -85,21 +130,52 @@
     "backLabel": "All projects",
     "nextLabel": "Next project",
     "privateNote": "Private or internal project. Happy to walk you through it on a call.",
-    "platforms": { "web": "Web", "mobile": "Mobile", "both": "Mobile + Web" },
+    "platforms": {
+      "web": "Web",
+      "mobile": "Mobile",
+      "both": "Mobile + Web"
+    },
     "links": {
-      "live": { "label": "Visit live site", "short": "Live" },
-      "appStore": { "label": "View on the App Store", "short": "App Store" },
-      "playStore": { "label": "Get it on Google Play", "short": "Google Play" },
-      "admin": { "label": "Open admin panel", "short": "Admin" }
+      "live": {
+        "label": "Visit live site",
+        "short": "Live"
+      },
+      "appStore": {
+        "label": "View on the App Store",
+        "short": "App Store"
+      },
+      "playStore": {
+        "label": "Get it on Google Play",
+        "short": "Google Play"
+      },
+      "admin": {
+        "label": "Open admin panel",
+        "short": "Admin"
+      }
     }
   },
   "contact": {
-    "subjects": ["Job opportunity", "Freelance project", "Just saying hi"],
+    "subjects": [
+      "Job opportunity",
+      "Freelance project",
+      "Just saying hi"
+    ],
     "fields": {
-      "name": { "label": "Name", "placeholder": "Jane Doe" },
-      "email": { "label": "Email", "placeholder": "jane@company.com" },
-      "subject": { "label": "Subject" },
-      "message": { "label": "Message", "placeholder": "Tell me a bit about your project or role…" }
+      "name": {
+        "label": "Name",
+        "placeholder": "Jane Doe"
+      },
+      "email": {
+        "label": "Email",
+        "placeholder": "jane@company.com"
+      },
+      "subject": {
+        "label": "Subject"
+      },
+      "message": {
+        "label": "Message",
+        "placeholder": "Tell me a bit about your project or role…"
+      }
     },
     "errors": {
       "name": "Please tell me your name",
@@ -107,13 +183,26 @@
       "subject": "Pick a subject",
       "message": "A few more words, please (10+ characters)"
     },
-    "submit": { "idle": "Send message", "loading": "Sending…", "success": "Sent!" },
+    "submit": {
+      "idle": "Send message",
+      "loading": "Sending…",
+      "success": "Sent!"
+    },
     "note": "No spam, ever. I'll only use your email to reply.",
     "fallbackNote": "Form is offline. Email me at",
     "toasts": {
-      "success": { "title": "Message sent! I'll reply soon", "description": "Thanks for reaching out 🙌" },
-      "fallback": { "title": "Email me directly", "description": "The contact form isn't set up yet. You can reach me by email." },
-      "error": { "title": "Message not sent", "description": "Please try again." },
+      "success": {
+        "title": "Message sent! I'll reply soon",
+        "description": "Thanks for reaching out 🙌"
+      },
+      "fallback": {
+        "title": "Email me directly",
+        "description": "The contact form isn't set up yet. You can reach me by email."
+      },
+      "error": {
+        "title": "Message not sent",
+        "description": "Please try again."
+      },
       "rateLimited": "Too many messages. Please try again in a little while."
     },
     "info": {
@@ -131,7 +220,12 @@
   },
   "footer": {
     "line": "Designed & built by Adeel Haider with Next.js and lots of chai",
-    "hint": "psst… try ⌘K"
+    "hint": "psst… try ⌘K",
+    "navigateTitle": "Navigate",
+    "connectTitle": "Connect",
+    "backToTop": "Back to top",
+    "soundOn": "Sound on",
+    "soundOff": "Sound off"
   },
   "notFound": {
     "eyebrow": "Error 404",

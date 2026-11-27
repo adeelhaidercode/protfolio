@@ -52,7 +52,7 @@ export function Skills() {
         </div>
       </div>
 
-      <div className="mt-12 grid grid-flow-dense gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-12 grid grid-flow-dense grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {skillGroups.map((g, gi) => (
           <SkillCard key={g.id} group={g} view={view} index={gi} />
         ))}
@@ -84,13 +84,14 @@ export function Skills() {
 
 function SkillCard({ group, view, index }: { group: SkillGroup; view: View; index: number }) {
   const anyRelevant = group.skills.some((s) => relevant(s, view));
+  const wide = group.size === "lg";
   return (
     <motion.article
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ ...spring, delay: index * 0.06 }}
-      className={cn(group.size === "lg" && "sm:col-span-2")}
+      className={cn(wide && "sm:col-span-2")}
     >
       <motion.div
         initial="rest"
@@ -113,22 +114,29 @@ function SkillCard({ group, view, index }: { group: SkillGroup; view: View; inde
             {group.emoji}
           </span>
         </div>
-        <ul className="mt-6 flex flex-wrap gap-2">
+        {/* Wide cards show skills as tiles, narrow cards as chips. */}
+        <ul className={cn("mt-6", wide ? "grid grid-cols-2 gap-3 md:grid-cols-3" : "flex flex-wrap gap-2")}>
           {group.skills.map((s, i) => {
             const { Icon, color } = techIcons[s.icon];
             const on = relevant(s, view);
+            const iconColor = color === "currentColor" ? "var(--text)" : color;
             return (
               <motion.li
                 key={s.name}
                 variants={{ rest: { x: 0, y: 0, rotate: 0 }, dim: { x: 0, y: 0, rotate: 0 }, hover: scatter(i + index * 7) }}
                 transition={{ type: "spring", stiffness: 300, damping: 12 }}
                 animate={{ opacity: on ? 1 : 0.3 }}
-                className="inline-flex items-center gap-2 rounded-full border border-border bg-surface-2 py-1.5 pr-3.5 pl-2 text-sm font-medium"
+                className={cn(
+                  "border border-border bg-surface-2 font-medium",
+                  wide
+                    ? "flex flex-col items-start gap-3 rounded-2xl p-4 text-sm"
+                    : "inline-flex items-center gap-2 rounded-full py-1.5 pr-3.5 pl-2 text-sm",
+                )}
               >
-                <span className="grid size-6 place-items-center rounded-full bg-surface">
-                  <Icon className="size-3.5" style={{ color: color === "currentColor" ? "var(--text)" : color }} aria-hidden />
+                <span className={cn("grid place-items-center bg-surface", wide ? "size-10 rounded-xl" : "size-6 rounded-full")}>
+                  <Icon className={wide ? "size-5" : "size-3.5"} style={{ color: iconColor }} aria-hidden />
                 </span>
-                {s.name}
+                <span className="leading-snug">{s.name}</span>
                 {!on && <span className="sr-only">(not used for {view})</span>}
               </motion.li>
             );

@@ -49,7 +49,7 @@ export function Hero() {
     >
       <HeroBackground />
 
-      <div className="container-page grid items-center gap-14 lg:grid-cols-[1.15fr_1fr]">
+      <div className="container-page grid grid-cols-1 items-center gap-14 lg:grid-cols-[1.15fr_1fr]">
         <div>
           <div className="animate-rise" style={{ animationDelay: "0ms" }}>
             <Badge tone="success" pulse={profile.available}>
@@ -57,7 +57,7 @@ export function Hero() {
             </Badge>
           </div>
 
-          <h1 id="hero-title" className="animate-rise mt-6 text-[clamp(3rem,9vw,6rem)] font-bold" style={{ animationDelay: "80ms" }}>
+          <h1 id="hero-title" className="animate-rise-solid mt-6 text-[clamp(3rem,9vw,6rem)] font-bold" style={{ animationDelay: "80ms" }}>
             <span className="sr-only">
               {site.hero.greeting} {profile.firstName}
             </span>
@@ -69,12 +69,12 @@ export function Hero() {
             </span>
           </h1>
 
-          <p className="animate-rise font-display mt-4 text-[clamp(1.4rem,3.2vw,2.1rem)] font-semibold text-text" style={{ animationDelay: "160ms" }}>
+          <p className="animate-rise-solid font-display mt-4 text-[clamp(1.4rem,3.2vw,2.1rem)] font-semibold text-text" style={{ animationDelay: "160ms" }}>
             <span className="text-muted">{site.hero.titlePrefix} </span>
             <Typewriter words={profile.titles} className="text-primary" />
           </p>
 
-          <p className="animate-rise mt-6 max-w-xl text-lg text-muted md:text-xl" style={{ animationDelay: "240ms" }}>
+          <p className="animate-rise-solid mt-6 max-w-xl text-lg text-muted md:text-xl" style={{ animationDelay: "240ms" }}>
             {profile.shortBio}
           </p>
 

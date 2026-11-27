@@ -10,12 +10,17 @@ import { prefsBootScript } from "@/lib/boot-script";
 import { profile } from "@/data/profile";
 import { site } from "@/data/site";
 import { SITE_URL } from "@/lib/utils";
+import { validateContent } from "@/data/validate";
 import "./globals.css";
+
+// Fail the build early if any JSON content in src/content is invalid.
+validateContent();
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 // Spec asks for Clash Display or Space Grotesk; Space Grotesk ships with Google Fonts.
 const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display-face", display: "swap", weight: ["500", "600", "700"] });
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap", weight: ["400", "500", "600"] });
+// Mono is only used for small labels, so it is not preloaded (keeps the first paint lean).
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap", weight: ["400", "500", "600"], preload: false });
 // Only downloaded when Retro mode actually uses it.
 const pixel = Press_Start_2P({ subsets: ["latin"], variable: "--font-press-start", weight: "400", preload: false, display: "swap" });
 
@@ -82,7 +87,8 @@ export default function RootLayout({
           {modal}
           <EggsHost />
         </Providers>
-        <Analytics />
+        {/* Vercel Analytics only exists on Vercel deployments; skip it elsewhere to avoid a 404. */}
+        {process.env.VERCEL && <Analytics />}
       </body>
     </html>
   );

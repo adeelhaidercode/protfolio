@@ -84,7 +84,7 @@ export function Navbar() {
           <Link
             href="/"
             onClick={onLogoClick}
-            aria-label={`${profile.name}, home`}
+            aria-label={`${profile.initials} – ${profile.name}, home`}
             className="hover-wiggle font-display grid size-10 shrink-0 place-items-center rounded-2xl bg-text text-sm font-bold text-bg"
           >
             {profile.initials}
@@ -199,7 +199,7 @@ function MobileMenu({
       role="dialog"
       aria-modal="true"
       aria-label="Menu"
-      className="glass fixed inset-0 z-[65] flex flex-col px-6 pt-24 pb-10 md:hidden"
+      className="fixed inset-0 z-[65] flex flex-col bg-bg/97 px-6 pt-24 pb-10 backdrop-blur-xl md:hidden"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}

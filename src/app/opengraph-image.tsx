@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { profile } from "@/data/profile";
 import { site } from "@/data/site";
@@ -6,7 +8,14 @@ export const alt = `${profile.name}, ${profile.role}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OpengraphImage() {
+const fontDir = join(process.cwd(), "node_modules/@fontsource/space-grotesk/files");
+
+export default async function OpengraphImage() {
+  const [bold, medium] = await Promise.all([
+    readFile(join(fontDir, "space-grotesk-latin-700-normal.woff")),
+    readFile(join(fontDir, "space-grotesk-latin-500-normal.woff")),
+  ]);
+
   return new ImageResponse(
     (
       <div
@@ -20,17 +29,14 @@ export default function OpengraphImage() {
           background: "#0B0B12",
           color: "#F3F3F7",
           position: "relative",
+          fontFamily: "Space Grotesk",
         }}
       >
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            display: "flex",
-            background:
-              "radial-gradient(circle at 85% 15%, rgba(139,108,255,0.55), transparent 45%), radial-gradient(circle at 15% 90%, rgba(255,122,122,0.45), transparent 45%), radial-gradient(circle at 70% 95%, rgba(255,209,102,0.35), transparent 40%)",
-          }}
-        />
+        {/* Soft colour glows */}
+        <div style={{ position: "absolute", top: -220, right: -160, width: 620, height: 620, borderRadius: 620, background: "#8B6CFF", opacity: 0.28, filter: "blur(90px)", display: "flex" }} />
+        <div style={{ position: "absolute", bottom: -260, left: -120, width: 560, height: 560, borderRadius: 560, background: "#FF7A7A", opacity: 0.22, filter: "blur(90px)", display: "flex" }} />
+        <div style={{ position: "absolute", bottom: -280, right: 180, width: 460, height: 460, borderRadius: 460, background: "#FFD166", opacity: 0.16, filter: "blur(90px)", display: "flex" }} />
+
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
           <div
             style={{
@@ -42,34 +48,40 @@ export default function OpengraphImage() {
               justifyContent: "center",
               fontSize: 30,
               fontWeight: 700,
+              color: "#fff",
               background: "linear-gradient(135deg, #6D4AFF, #FF6B6B, #FFC94D)",
             }}
           >
             {profile.initials}
           </div>
-          <div style={{ fontSize: 28, color: "#A0A0B4" }}>Portfolio</div>
+          <div style={{ fontSize: 28, fontWeight: 500, color: "#A0A0B4" }}>{site.url.replace(/^https?:\/\//, "")}</div>
         </div>
+
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div
             style={{
-              fontSize: 104,
-              fontWeight: 800,
+              fontSize: 112,
+              fontWeight: 700,
               letterSpacing: -4,
               lineHeight: 1,
-              backgroundImage: "linear-gradient(135deg, #8B6CFF, #FF7A7A, #FFD166)",
+              backgroundImage: "linear-gradient(90deg, #A08AFF, #FF7A7A 60%, #FFD166)",
               backgroundClip: "text",
               color: "transparent",
             }}
           >
             {profile.name}
           </div>
-          <div style={{ fontSize: 44, marginTop: 20, fontWeight: 600 }}>{profile.role}</div>
-          <div style={{ fontSize: 28, marginTop: 20, color: "#A0A0B4", maxWidth: 900 }}>
-            {site.meta.ogTagline}
-          </div>
+          <div style={{ fontSize: 46, marginTop: 24, fontWeight: 700 }}>{profile.role}</div>
+          <div style={{ fontSize: 28, marginTop: 18, fontWeight: 500, color: "#A0A0B4" }}>{site.meta.ogTagline}</div>
         </div>
       </div>
     ),
-    size,
+    {
+      ...size,
+      fonts: [
+        { name: "Space Grotesk", data: bold, weight: 700, style: "normal" },
+        { name: "Space Grotesk", data: medium, weight: 500, style: "normal" },
+      ],
+    },
   );
 }
