@@ -1,6 +1,6 @@
 # Adeel Haider · Portfolio
 
-Personal portfolio for **Adeel Haider, Frontend & React Native Developer**.
+Personal portfolio for **Adeel Haider, Mobile App & Full-Stack Developer**.
 Built with Next.js 15 (App Router), TypeScript, Tailwind CSS v4, Motion, Lenis and next-themes.
 
 ## Run it
@@ -44,7 +44,8 @@ Tips:
 - **Skill icons**: the `icon` field uses a key from `src/lib/tech-icons.tsx` (for example `react`, `nextjs`,
   `stripe`). Add a new key there to use a new logo.
 - **Project filters**: each filter in `projects.json` matches `all`, a `platform` (`web` / `mobile`) or a `tag`.
-- **Résumés**: the PDFs live in `public/resume/`. Replace the files (same names) to update them.
+- **Résumés**: the PDFs live in `public/resume/`. Replace the files (same names) to update them. `primaryResume` in
+  `profile.json` picks the one offered by the hero, navbar and ⌘K menu (currently React Native); the footer lists all of them.
 
 ## Environment variables
 

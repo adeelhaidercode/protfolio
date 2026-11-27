@@ -10,6 +10,8 @@ export const stats = profile.stats;
 export const funFacts = profile.funFacts;
 export const resumes = profile.resumes;
 export type ResumeFile = (typeof resumes)[number];
+/** The main résumé (hero, navbar, command palette). The footer lists every résumé. */
+export const primaryResume: ResumeFile = resumes.find((r) => r.id === profile.primaryResume) ?? resumes[0];
 
 export type SocialLink = { label: string; href: string };
 export const socials: SocialLink[] = [

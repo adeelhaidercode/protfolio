@@ -7,7 +7,7 @@ import { profile } from "@/data/profile";
 import { site } from "@/data/site";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
-import { ResumeDropdown } from "@/components/ui/ResumeDropdown";
+import { ResumeButton } from "@/components/ui/ResumeButton";
 import { Typewriter } from "@/components/ui/Typewriter";
 import { PhoneMockup } from "@/components/ui/PhoneMockup";
 import { BrowserMockup } from "@/components/ui/BrowserMockup";
@@ -87,7 +87,7 @@ export function Hero() {
               <span>{site.hero.primaryCta}</span>
               <ArrowDown className="size-4 transition-transform group-hover/btn:translate-y-0.5" aria-hidden />
             </Button>
-            <ResumeDropdown size="lg" />
+            <ResumeButton size="lg" />
           </div>
         </div>
 

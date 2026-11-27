@@ -2,12 +2,13 @@
   "name": "Adeel Haider",
   "firstName": "Adeel",
   "initials": "AH",
-  "role": "Frontend & React Native Developer",
+  "role": "Mobile App & Full-Stack Developer",
   "titles": [
-    "Frontend Developer",
+    "Mobile App Developer",
+    "Full-Stack Developer",
     "React Native Developer",
-    "Figma-to-Code Translator",
-    "Next.js Enthusiast"
+    "Frontend Developer",
+    "Figma-to-Code Translator"
   ],
   "location": "Lahore, Pakistan",
   "country": "PK",
@@ -27,29 +28,30 @@
     "Cricket",
     "Gaming"
   ],
-  "shortBio": "I build fast, beautiful, user-centric apps for web and mobile with React, Next.js and React Native, from Figma file to App Store.",
+  "shortBio": "I build fast, polished mobile apps and full-stack products with React Native, Next.js, Node.js and Python, from Figma file to App Store.",
   "about": [
-    "I'm a Computer Science graduate from GC University who specialises in frontend and mobile development.",
+    "I'm a Computer Science graduate from GC University who specialises in mobile app and full-stack development.",
     "Since 2023 I've shipped production products for an international client and fast-moving startups: AI legal platforms, an AI fashion stylist, and a multi-vendor marketplace app live on both the App Store and Google Play.",
     "I don't stop at the UI: I also manage the backends of projects like Pawsure AI and CalBar Bible, working in Python and Node.js with AI tools such as Claude Code and Cursor.",
     "I care about pixel-accurate UI, smooth performance and clean, reusable code. Outside of code you'll find me watching cricket or gaming."
   ],
   "photo": "/profile.jpg",
   "knowsAbout": [
+    "Mobile app development",
+    "Full-stack development",
     "React",
     "Next.js",
     "React Native",
     "TypeScript",
     "Tailwind CSS",
     "Redux Toolkit",
-    "Frontend development",
-    "Mobile development",
     "Node.js",
     "Python",
     "FastAPI",
     "AI-assisted development",
     "Claude Code",
-    "Cursor"
+    "Cursor",
+    "Frontend development"
   ],
   "stats": [
     {
@@ -91,6 +93,7 @@
       "label": "GCU CS '23"
     }
   ],
+  "primaryResume": "react-native",
   "resumes": [
     {
       "id": "frontend",

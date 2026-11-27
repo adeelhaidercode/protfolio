@@ -43,6 +43,8 @@ export const ProfileSchema = z.object({
   knowsAbout: z.array(z.string()),
   stats: z.array(z.object({ value: z.number(), suffix: z.string().default(""), label: z.string() })),
   funFacts: z.array(z.object({ icon: UiIconKeySchema, label: z.string() })),
+  /** id of the résumé used by the hero, navbar and command palette. All résumés are listed in the footer. */
+  primaryResume: z.string(),
   resumes: z
     .array(z.object({ id: z.string(), label: z.string(), description: z.string(), href: z.string().startsWith("/") }))
     .min(1),

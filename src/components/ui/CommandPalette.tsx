@@ -21,7 +21,7 @@ import {
 } from "lucide-react";
 import { SiGithub } from "react-icons/si";
 import { FaLinkedin } from "react-icons/fa6";
-import { profile, resumes, sections } from "@/data/profile";
+import { primaryResume, profile, sections } from "@/data/profile";
 import { projects } from "@/data/projects";
 import { usePrefs } from "@/components/providers/PrefsProvider";
 import { switchTheme } from "@/components/ui/ThemeToggle";
@@ -109,11 +109,9 @@ export default function CommandPalette({ open, onOpenChange }: { open: boolean; 
                 {resolvedTheme === "dark" ? <Sun className="size-4 text-muted" aria-hidden /> : <Moon className="size-4 text-muted" aria-hidden />}
                 Toggle theme
               </Command.Item>
-              {resumes.map((r) => (
-                <Command.Item key={r.id} value={`download ${r.label}`} className={itemClass} onSelect={run(() => downloadResume(r))}>
-                  <FileText className="size-4 text-muted" aria-hidden /> Download {r.label}
-                </Command.Item>
-              ))}
+              <Command.Item value={`download resume ${primaryResume.label}`} className={itemClass} onSelect={run(() => downloadResume(primaryResume))}>
+                <FileText className="size-4 text-muted" aria-hidden /> Download résumé
+              </Command.Item>
               <Command.Item className={itemClass} onSelect={run(() => void copyEmail())}>
                 <Copy className="size-4 text-muted" aria-hidden /> Copy email
               </Command.Item>

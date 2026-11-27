@@ -15,7 +15,10 @@ let validated = false;
 export function validateContent() {
   if (validated) return;
   parseContent(SiteSchema, siteJson, "site.json");
-  parseContent(ProfileSchema, profileJson, "profile.json");
+  const profile = parseContent(ProfileSchema, profileJson, "profile.json");
+  if (!profile.resumes.some((r) => r.id === profile.primaryResume)) {
+    throw new Error(`src/content/profile.json: "primaryResume" ("${profile.primaryResume}") does not match any résumé id.`);
+  }
   parseContent(ExperienceSchema, experienceJson, "experience.json");
   parseContent(SkillsSchema, skillsJson, "skills.json");
   const projects = parseContent(ProjectsSchema, projectsJson, "projects.json");

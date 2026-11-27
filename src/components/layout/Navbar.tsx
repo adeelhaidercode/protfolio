@@ -10,7 +10,7 @@ import { site } from "@/data/site";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { useCommandPalette } from "@/components/providers/CommandPaletteProvider";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
-import { ResumeDropdown } from "@/components/ui/ResumeDropdown";
+import { ResumeButton } from "@/components/ui/ResumeButton";
 import { useFocusTrap } from "@/hooks/useFocusTrap";
 import { fireEgg } from "@/lib/eggs";
 import { playSound } from "@/lib/sound";
@@ -131,7 +131,7 @@ export function Navbar() {
               <span aria-hidden>{isMac ? "⌘K" : "Ctrl K"}</span>
             </button>
             <div className="hidden lg:block">
-              <ResumeDropdown variant="primary" size="sm" align="right" compact />
+              <ResumeButton variant="primary" size="sm" compact />
             </div>
             <button
               type="button"
@@ -227,7 +227,7 @@ function MobileMenu({
         ))}
       </motion.ul>
       <div className="flex flex-wrap items-center gap-3">
-        <ResumeDropdown variant="primary" />
+        <ResumeButton variant="primary" />
         <button
           type="button"
           onClick={onPalette}
