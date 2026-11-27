@@ -42,7 +42,6 @@
   },
   "hero": {
     "greeting": "Hey, I'm",
-    "wave": "👋",
     "titlePrefix": "I'm a",
     "primaryCta": "See my work",
     "primaryCtaTarget": "projects",
@@ -50,10 +49,10 @@
     "scrollLabel": "Scroll",
     "visual": {
       "browserUrl": "adeelhaider.dev",
-      "appTitle": "Find your pup 🐶",
+      "appTitle": "Find your pup",
       "stickers": [
         "<Figma → Code />",
-        "★ App Store"
+        "Live on the App Store"
       ]
     }
   },
@@ -125,7 +124,7 @@
     ],
     "featuredLabel": "Featured",
     "cardCta": "View case study",
-    "emptyTitle": "No projects found. Try another filter 🐾",
+    "emptyTitle": "No projects found. Try another filter.",
     "emptyCta": "Reset filters",
     "roleLabel": "My role",
     "platformLabel": "Platform",
@@ -197,7 +196,7 @@
     "toasts": {
       "success": {
         "title": "Message sent! I'll reply soon",
-        "description": "Thanks for reaching out 🙌"
+        "description": "Thanks for reaching out."
       },
       "fallback": {
         "title": "Email me directly",
@@ -218,8 +217,8 @@
       "responseLabel": "Response time",
       "responseTime": "Usually within 24 hours",
       "copied": "Copied!",
-      "awake": "online-ish ☀️",
-      "asleep": "probably asleep 😴"
+      "awake": "usually online",
+      "asleep": "probably offline"
     }
   },
   "footer": {
@@ -233,7 +232,7 @@
   },
   "notFound": {
     "eyebrow": "Error 404",
-    "title": "Out! You've been bowled 🏏",
+    "title": "Out! You've been bowled.",
     "description": "This page doesn't exist. While you're here, how many runs can you score before you're out?",
     "cta": "Back home"
   }

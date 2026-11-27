@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { MapPin } from "lucide-react";
+import { uiIcons } from "@/lib/ui-icons";
 import { funFacts, profile, stats } from "@/data/profile";
 import { site } from "@/data/site";
 import { Section, Reveal, RevealItem } from "@/components/layout/Section";
@@ -26,15 +27,18 @@ export function About() {
           ))}
           <RevealItem>
             <ul className="flex flex-wrap gap-2 pt-2" aria-label="Fun facts">
-              {funFacts.map((f) => (
+              {funFacts.map((f) => {
+                const FactIcon = uiIcons[f.icon];
+                return (
                 <li
                   key={f.label}
                   className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 text-sm font-semibold text-text transition hover:-translate-y-0.5 hover:rotate-[-2deg] hover:border-primary"
                 >
-                  <span aria-hidden>{f.emoji}</span>
+                  <FactIcon className="size-4 text-primary" aria-hidden />
                   {f.label}
                 </li>
-              ))}
+                );
+              })}
             </ul>
           </RevealItem>
         </Reveal>
@@ -81,13 +85,7 @@ function Avatar() {
           </div>
         )}
       </div>
-      {/* Stickers */}
-      <span
-        aria-hidden
-        className="absolute -top-5 -right-4 grid size-16 rotate-12 place-items-center rounded-full bg-accent-2 text-3xl shadow-lg transition-transform duration-500 group-hover:rotate-[-12deg]"
-      >
-        🏏
-      </span>
+      {/* Location sticker */}
       <span className="absolute -bottom-4 -left-6 inline-flex rotate-[-6deg] items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1.5 text-sm font-semibold shadow-lg transition-transform duration-500 group-hover:rotate-[4deg]">
         <MapPin className="size-4 text-primary" aria-hidden />
         {profile.location}

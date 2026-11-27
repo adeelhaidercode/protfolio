@@ -75,19 +75,19 @@
   ],
   "funFacts": [
     {
-      "emoji": "🏏",
+      "icon": "trophy",
       "label": "Cricket fan"
     },
     {
-      "emoji": "🎮",
+      "icon": "gamepad",
       "label": "Gamer"
     },
     {
-      "emoji": "🗣️",
+      "icon": "languages",
       "label": "English & Urdu"
     },
     {
-      "emoji": "🎓",
+      "icon": "graduation",
       "label": "GCU CS '23"
     }
   ],

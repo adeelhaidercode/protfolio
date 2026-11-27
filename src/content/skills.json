@@ -3,7 +3,7 @@
     {
       "id": "web",
       "title": "Web",
-      "emoji": "🌐",
+      "icon": "globe",
       "blurb": "Fast, accessible interfaces with modern React.",
       "size": "lg",
       "skills": [
@@ -42,7 +42,7 @@
     {
       "id": "mobile",
       "title": "Mobile",
-      "emoji": "📱",
+      "icon": "smartphone",
       "blurb": "Native-feeling iOS and Android apps, shipped to both stores.",
       "size": "md",
       "skills": [
@@ -76,7 +76,7 @@
     {
       "id": "state",
       "title": "State & Data",
-      "emoji": "🧠",
+      "icon": "database",
       "blurb": "Predictable state and robust API integration.",
       "size": "md",
       "skills": [
@@ -105,7 +105,7 @@
     {
       "id": "styling",
       "title": "Styling & UI",
-      "emoji": "🎨",
+      "icon": "palette",
       "blurb": "Pixel-accurate, responsive and cross-browser.",
       "size": "md",
       "skills": [
@@ -139,7 +139,7 @@
     {
       "id": "integrations",
       "title": "Integrations",
-      "emoji": "🔌",
+      "icon": "plug",
       "blurb": "Payments, AI and real-time features users love.",
       "size": "lg",
       "skills": [
@@ -168,7 +168,7 @@
     {
       "id": "tools",
       "title": "Tools",
-      "emoji": "🛠️",
+      "icon": "wrench",
       "blurb": "Design-to-code and a clean Git workflow.",
       "size": "md",
       "skills": [
@@ -192,7 +192,7 @@
     {
       "id": "backend",
       "title": "Backend",
-      "emoji": "🧩",
+      "icon": "server",
       "blurb": "I manage the backends of my own projects (Pawsure AI, CalBar Bible) in Python and Node.js, moving fast with AI tools.",
       "size": "md",
       "skills": [
@@ -223,7 +223,7 @@
     {
       "id": "ai-tools",
       "title": "AI-assisted development",
-      "emoji": "🤖",
+      "icon": "bot",
       "blurb": "Claude Code and Cursor are part of my daily workflow for building, debugging and shipping across frontend and backend.",
       "size": "md",
       "skills": [

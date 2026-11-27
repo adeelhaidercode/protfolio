@@ -10,7 +10,7 @@ const INTERACTIVE = "a, button, [role='button'], [role='menuitem'], [role='optio
 
 /**
  * Desktop-only custom cursor: a dot plus a lagging ring. The ring grows over links,
- * shows "View" over project cards and turns into a 🏏 over the hidden bat.
+ * shows "View" over project cards and turns into a cricket bat over the hidden bat.
  */
 export default function Cursor() {
   const reduced = useReducedMotion();
@@ -92,9 +92,10 @@ export default function Cursor() {
             </motion.span>
           )}
           {mode === "bat" && (
-            <motion.span initial={{ rotate: -40, scale: 0.5 }} animate={{ rotate: 0, scale: 1 }} exit={{ opacity: 0 }} className="text-3xl">
-              🏏
-            </motion.span>
+            <motion.svg viewBox="0 0 24 24" className="size-9" initial={{ rotate: -40, scale: 0.5 }} animate={{ rotate: 0, scale: 1 }} exit={{ opacity: 0 }}>
+              <rect x="10.5" y="2" width="3" height="7" rx="1.2" fill="#6B4226" />
+              <path d="M8.5 8.5h7l-.6 12.2a2 2 0 0 1-2 1.8h-1.8a2 2 0 0 1-2-1.8z" fill="#E2B67C" />
+            </motion.svg>
           )}
         </AnimatePresence>
       </motion.div>

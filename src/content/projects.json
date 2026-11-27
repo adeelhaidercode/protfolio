@@ -90,7 +90,6 @@
         "playStore": ""
       },
       "cover": "",
-      "emoji": "🐶",
       "accentColor": "#F59E0B",
       "featured": true
     },
@@ -129,7 +128,6 @@
         "live": "https://portal.calbarbible.com/"
       },
       "cover": "",
-      "emoji": "⚖️",
       "accentColor": "#2563EB",
       "featured": true
     },
@@ -160,7 +158,6 @@
         "live": "https://www.outfitbyethos.com/"
       },
       "cover": "",
-      "emoji": "👗",
       "accentColor": "#EC4899",
       "featured": true
     },
@@ -191,7 +188,6 @@
       ],
       "links": {},
       "cover": "",
-      "emoji": "👗",
       "accentColor": "#EC4899",
       "featured": false
     },
@@ -223,7 +219,6 @@
         "live": "https://www.lexa.lawyer/"
       },
       "cover": "",
-      "emoji": "💬",
       "accentColor": "#10B981",
       "featured": false
     },
@@ -251,7 +246,6 @@
         "live": ""
       },
       "cover": "",
-      "emoji": "🔎",
       "accentColor": "#8B5CF6",
       "featured": false
     }

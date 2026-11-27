@@ -67,7 +67,7 @@ export default function CommandPalette({ open, onOpenChange }: { open: boolean; 
             <kbd className="rounded-md border border-border px-1.5 py-0.5 font-mono text-[10px] text-muted">ESC</kbd>
           </div>
           <Command.List className="overflow-y-auto overscroll-contain p-2" data-lenis-prevent>
-            <Command.Empty className="px-3 py-8 text-center text-sm text-muted">No results. Try “projects” or “theme” 🐾</Command.Empty>
+            <Command.Empty className="px-3 py-8 text-center text-sm text-muted">No results. Try “projects” or “theme”.</Command.Empty>
 
             <Command.Group heading="Go to" className="cmdk-group">
               <Command.Item className={itemClass} onSelect={run(() => goTo("top"))}>
@@ -88,8 +88,12 @@ export default function CommandPalette({ open, onOpenChange }: { open: boolean; 
                   className={itemClass}
                   onSelect={run(() => router.push(`/projects/${p.slug}`, { scroll: false }))}
                 >
-                  <span aria-hidden className="w-4 text-center">
-                    {p.emoji}
+                  <span
+                    aria-hidden
+                    className="grid size-5 place-items-center rounded-md text-[10px] font-bold text-white"
+                    style={{ background: p.accentColor }}
+                  >
+                    {p.title.charAt(0)}
                   </span>
                   <span className="flex-1">{p.title}</span>
                   <ArrowRight className="size-4 text-muted" aria-hidden />

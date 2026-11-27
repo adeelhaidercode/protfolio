@@ -172,7 +172,7 @@ function SubmitButton({ status }: { status: Status }) {
           </motion.span>
         )}
       </AnimatePresence>
-      {/* 📨 Paper plane flies off screen on success */}
+      {/* Paper plane flies off screen on success */}
       <AnimatePresence>
         {success && (
           <motion.span

@@ -40,8 +40,14 @@ function Screen({ project, compact, priority }: { project: Project; compact?: bo
         className="absolute inset-0 opacity-20"
         style={{ backgroundImage: "radial-gradient(rgba(255,255,255,0.7) 1px, transparent 1px)", backgroundSize: "16px 16px" }}
       />
-      <span aria-hidden className={cn("relative drop-shadow-lg", compact ? "text-4xl" : "text-6xl")}>
-        {project.emoji}
+      <span
+        aria-hidden
+        className={cn(
+          "font-display relative grid place-items-center rounded-2xl border border-white/30 bg-white/15 font-bold shadow-lg backdrop-blur-sm",
+          compact ? "size-11 text-xl" : "size-16 text-3xl",
+        )}
+      >
+        {project.title.charAt(0)}
       </span>
       <span className={cn("font-display relative px-3 font-bold tracking-tight drop-shadow", compact ? "text-sm" : "text-xl")}>
         {project.title}

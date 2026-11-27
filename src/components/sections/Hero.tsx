@@ -62,10 +62,7 @@ export function Hero() {
               {site.hero.greeting} {profile.firstName}
             </span>
             <span aria-hidden>
-              {site.hero.greeting} <JumpyName name={profile.firstName} />{" "}
-              <span className="animate-wave cursor-default" role="presentation">
-                {site.hero.wave}
-              </span>
+              {site.hero.greeting} <JumpyName name={profile.firstName} />
             </span>
           </h1>
 
@@ -251,10 +248,11 @@ function MiniApp() {
       <p className="font-display text-[10px] font-bold">{site.hero.visual.appTitle}</p>
       <div className="mt-2 h-4 rounded-full bg-surface-2" />
       <div className="mt-2 grid flex-1 grid-cols-2 gap-1.5">
-        {["🐕", "🐩", "🦮", "🐶"].map((d, i) => (
-          <div key={i} className="flex flex-col items-center justify-center rounded-lg" style={{ background: ["#FDE8C8", "#E3DBFF", "#D5F5F1", "#FFE0E0"][i] }}>
-            <span className="text-lg">{d}</span>
-            <span className="mt-0.5 h-1 w-2/3 rounded bg-black/10" />
+        {["#F59E0B", "#8B6CFF", "#2EC4B6", "#FF6B6B"].map((c, i) => (
+          <div key={c} className="flex flex-col justify-end gap-1 rounded-lg p-1.5" style={{ background: `color-mix(in oklab, ${c} 22%, white)` }}>
+            <span className="mx-auto mb-auto mt-1.5 size-5 rounded-full" style={{ background: c, opacity: 0.85 - i * 0.05 }} />
+            <span className="h-1 w-3/4 rounded bg-black/15" />
+            <span className="h-1 w-1/2 rounded bg-black/10" />
           </div>
         ))}
       </div>

@@ -26,16 +26,16 @@ export function EggsHost() {
           case "confetti":
             playSound("pop");
             void fireConfetti();
-            toast({ title: "🎉 Surprise!", description: "Confetti makes everything better.", variant: "success" });
+            toast({ title: "Surprise!", description: "Confetti makes everything better.", variant: "success" });
             break;
           case "secret":
             playSound("six");
             void fireCelebration();
-            toast({ title: "You found a secret! 🎉", description: "Five clicks on the logo. Nice detective work.", variant: "success" });
+            toast({ title: "You found a secret!", description: "Five clicks on the logo. Nice detective work.", variant: "success" });
             break;
           case "bark":
             playSound("bark");
-            toast({ title: "Woof! 🐶", description: "The Pawsure pup says hi.", variant: "info" });
+            toast({ title: "Woof!", description: "The Pawsure pup says hi.", variant: "info" });
             break;
           // "retro" is handled by <Konami />
         }

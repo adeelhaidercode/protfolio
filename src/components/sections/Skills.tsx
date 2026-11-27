@@ -5,6 +5,7 @@ import { motion } from "motion/react";
 import { otherSkills, skillGroups, type Skill, type SkillGroup } from "@/data/skills";
 import { site } from "@/data/site";
 import { techIcons } from "@/lib/tech-icons";
+import { uiIcons } from "@/lib/ui-icons";
 import { Section } from "@/components/layout/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { cn, spring } from "@/lib/utils";
@@ -85,6 +86,7 @@ export function Skills() {
 function SkillCard({ group, view, index }: { group: SkillGroup; view: View; index: number }) {
   const anyRelevant = group.skills.some((s) => relevant(s, view));
   const wide = group.size === "lg";
+  const GroupIcon = uiIcons[group.icon];
   return (
     <motion.article
       initial={{ opacity: 0, y: 24 }}
@@ -110,8 +112,8 @@ function SkillCard({ group, view, index }: { group: SkillGroup; view: View; inde
             <h3 className="text-xl font-semibold">{group.title}</h3>
             <p className="mt-1.5 text-sm text-muted">{group.blurb}</p>
           </div>
-          <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-2xl bg-surface-2 text-xl">
-            {group.emoji}
+          <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-2xl bg-primary/10 text-primary">
+            <GroupIcon className="size-5" aria-hidden />
           </span>
         </div>
         {/* Wide cards show skills as tiles, narrow cards as chips. */}

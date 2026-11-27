@@ -45,7 +45,7 @@ export function PupFace({
 }
 
 /**
- * 🐶 Peeks up from the bottom of the Projects section; its eyes follow the cursor.
+ * Peeks up from the bottom of the Projects section; its eyes follow the cursor.
  * Click it and it spins and barks.
  */
 export function Pup({ className }: { className?: string }) {

@@ -74,7 +74,7 @@ export default function CricketGame() {
   const out = () => {
     cancelAnimationFrame(raf.current);
     setP("out");
-    setCallout("OUT! Bowled 🏏");
+    setCallout("OUT! Bowled");
     playSound("error");
     setRuns((r) => {
       setBest((b) => {
@@ -102,7 +102,7 @@ export default function CricketGame() {
     cancelAnimationFrame(raf.current);
     const scored = d < 0.025 ? 6 : d < 0.055 ? 4 : 1;
     setP("hit");
-    setCallout(scored === 6 ? "SIX! 🚀" : scored === 4 ? "FOUR! 🔥" : "Single 🏃");
+    setCallout(scored === 6 ? "SIX!" : scored === 4 ? "FOUR!" : "Single");
     playSound(scored === 6 ? "six" : "pop");
     if (scored === 6) void fireConfetti({ particleCount: 60, origin: { x: 0.5, y: 0.5 } });
     setRuns((r) => r + scored);

@@ -8,7 +8,7 @@ import { fireEgg, onEgg } from "@/lib/eggs";
 import { playSound } from "@/lib/sound";
 
 /**
- * 🎮 Konami code (↑↑↓↓←→←→BA) toggles Retro mode: pixel font, CRT scanlines,
+ * Konami code (↑↑↓↓←→←→BA) toggles Retro mode: pixel font, CRT scanlines,
  * 8-bit palette. Press it again or Esc to exit.
  */
 export function Konami() {
@@ -24,7 +24,7 @@ export function Konami() {
         setRetro(next);
         playSound(next ? "six" : "pop");
         toast({
-          title: next ? "Retro mode ON 🎮" : "Back to the future ✨",
+          title: next ? "Retro mode on" : "Retro mode off",
           description: next ? "Press Esc or the Konami code again to exit." : undefined,
           variant: "info",
         });

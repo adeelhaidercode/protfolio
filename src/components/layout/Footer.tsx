@@ -142,7 +142,7 @@ export function Footer() {
   );
 }
 
-/** ☕ The chai cup: steam rises on hover. */
+/** The chai cup: steam rises on hover. */
 function ChaiCup() {
   return (
     <span className="chai inline-flex align-middle" tabIndex={0} role="img" aria-label="cup of chai">
@@ -178,7 +178,7 @@ function CricketBat() {
   );
 }
 
-/** 🚀 Back-to-top rocket that launches with a smoke trail. */
+/** Back-to-top rocket that launches with a smoke trail. */
 function RocketButton({ label }: { label: string }) {
   const { reducedMotion } = usePrefs();
   const [launching, setLaunching] = useState(false);

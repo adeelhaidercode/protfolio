@@ -3,7 +3,7 @@
 import { forwardRef } from "react";
 import Link from "next/link";
 import { motion } from "motion/react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Star } from "lucide-react";
 import { platformLabel, type Project } from "@/data/projects";
 import { site } from "@/data/site";
 import { TiltCard } from "@/components/ui/Card";
@@ -35,8 +35,8 @@ export const ProjectCard = forwardRef<HTMLLIElement, { project: Project }>(funct
             <div className="flex items-center justify-between gap-3">
               <Badge tone="primary">{platformLabel[project.platform]}</Badge>
               {project.featured && (
-                <span className="font-mono text-xs font-semibold text-muted">
-                  <span aria-hidden className="text-accent-2">★ </span>
+                <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-muted">
+                  <Star className="size-3.5 fill-accent-2 text-accent-2" aria-hidden />
                   {site.projects.featuredLabel}
                 </span>
               )}

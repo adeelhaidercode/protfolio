@@ -27,7 +27,7 @@ All text on the site comes from the JSON files in **`src/content/`**:
 |---|---|
 | `profile.json` | Name, titles (hero typewriter), bio, email, phone, GitHub/LinkedIn, photo, stats, fun facts, résumé files |
 | `experience.json` | Jobs (timeline) and education |
-| `skills.json` | Skill groups (bento cards), "also handy with" list, tech marquee rows |
+| `skills.json` | Skill groups (bento cards, `icon` is a name from `src/lib/ui-icons.tsx`), "also handy with" list, tech marquee rows |
 | `projects.json` | Projects (cards, modal, `/projects/[slug]` pages) and the filter buttons |
 | `site.json` | Every other piece of text: nav labels, section headings, button labels, form labels, error messages, toasts, footer, 404 page, SEO keywords, site URL |
 
@@ -39,7 +39,7 @@ Tips:
 
 - **Hide something** by leaving it empty: `"github": ""`, `"phone": ""`, `"playStore": ""` and so on.
 - **Project screenshots**: put an image in `public/projects/` and set `"cover": "/projects/pawsure.png"`.
-  Without one, a gradient placeholder in the project's `accentColor` is shown inside a phone or browser mockup.
+  Without one, a gradient placeholder in the project's `accentColor` (with a lettermark) is shown inside a phone or browser mockup.
 - **Profile photo**: put it at `public/profile.jpg` and set `"photo": "/profile.jpg"` in `profile.json`.
 - **Skill icons**: the `icon` field uses a key from `src/lib/tech-icons.tsx` (for example `react`, `nextjs`,
   `stripe`). Add a new key there to use a new logo.
@@ -81,13 +81,13 @@ submissions silently and allows 5 messages per IP per hour. The limiter is in-me
 
 ### Easter eggs
 
-- 🐶 The Pawsure pup peeks up under Projects. Its eyes follow your cursor; click it.
-- 🏏 Click the tiny bat in the footer and hit the ball for a SIX (score is saved).
-- 🎮 Konami code `↑ ↑ ↓ ↓ ← → ← → B A` toggles Retro mode (Esc exits).
-- 🎉 Click the "AH" logo 5 times quickly.
-- ☕ Hover the chai cup in the footer. 🚀 The rocket takes you back to the top.
-- 🏏 The 404 page is a mini cricket game.
-- 🧑‍💻 Open DevTools.
+- The Pawsure pup peeks up under Projects. Its eyes follow your cursor; click it.
+- Click the tiny bat in the footer and hit the ball for a SIX (score is saved).
+- Konami code `↑ ↑ ↓ ↓ ← → ← → B A` toggles Retro mode (Esc exits).
+- Click the "AH" logo 5 times quickly.
+- Hover the chai cup in the footer. The rocket takes you back to the top.
+- The 404 page is a mini cricket game.
+- Open DevTools.
 
 ## Open items for the owner
 

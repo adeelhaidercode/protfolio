@@ -8,7 +8,9 @@
       "current": true,
       "highlights": [
         "Builds high-performance React Native apps for iOS and Android with a focus on performance, usability and cross-platform consistency.",
-        "Integrates apps with FastAPI backend services; manages complex state with Redux Toolkit.",
+        "Integrates apps with FastAPI backend services and manages complex state with Redux Toolkit.",
+        "Integrated Stripe payments end to end: subscriptions, pay-per-listing checkout and plan management.",
+        "Manages the backend as well as the apps: building and maintaining Python (FastAPI) and Node.js APIs, using AI tools like Claude Code and Cursor to ship faster.",
         "Built reusable, modular component libraries to speed up development.",
         "Shipped real-time features: in-app chat and push notifications.",
         "Solid API integration with loading states, error handling and secure data transactions.",
@@ -16,7 +18,17 @@
         "Owned releases to Google Play and the Apple App Store (builds, testing, compliance).",
         "Works with backend developers and designers on end-to-end delivery."
       ],
-      "tech": ["React Native", "Redux Toolkit", "FastAPI", "Push notifications", "App Store", "Google Play"]
+      "tech": [
+        "React Native",
+        "Redux Toolkit",
+        "Stripe",
+        "FastAPI",
+        "Python",
+        "Node.js",
+        "Push notifications",
+        "Claude Code",
+        "Cursor"
+      ]
     },
     {
       "company": "Lexa Pvt Ltd",
@@ -31,7 +43,14 @@
         "Ran code reviews and kept code standards high.",
         "Optimised for speed and scalability; set up performance monitoring; testing and debugging."
       ],
-      "tech": ["React", "Next.js", "Redux", "REST APIs", "Tailwind CSS", "Figma"]
+      "tech": [
+        "React",
+        "Next.js",
+        "Redux",
+        "REST APIs",
+        "Tailwind CSS",
+        "Figma"
+      ]
     }
   ],
   "education": [

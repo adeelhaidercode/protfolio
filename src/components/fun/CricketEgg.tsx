@@ -11,7 +11,7 @@ import { prefersReducedMotion, readStorage, writeStorage } from "@/lib/utils";
 const KEY = "ah:sixes";
 
 /**
- * 🏏 A cricket ball is bowled across the screen. Click it in time for a SIX!
+ * A cricket ball is bowled across the screen. Click it in time for a SIX!
  * Score is kept in localStorage. Loaded on demand by EggsHost.
  * In reduced-motion mode the ball simply appears in the middle for a few seconds.
  */
@@ -32,7 +32,7 @@ export default function CricketEgg({ onDone }: { onDone: () => void }) {
     if (hitRef.current || finished.current) return;
     playSound("error");
     toast({
-      title: "Dot ball 😅",
+      title: "Dot ball",
       description: "Too slow! Click the ball as it flies past.",
       variant: "info",
       action: { label: "Bowl again", onClick: () => window.setTimeout(() => fireEgg("cricket"), 300) },
@@ -48,7 +48,7 @@ export default function CricketEgg({ onDone }: { onDone: () => void }) {
     writeStorage(KEY, String(sixes));
     playSound("six");
     void fireCelebration();
-    toast({ title: "SIX! 🏏", description: `What a shot! Sixes hit so far: ${sixes}`, variant: "success" });
+    toast({ title: "SIX!", description: `What a shot! Sixes hit so far: ${sixes}`, variant: "success" });
     finish(reduced ? 0 : 900);
   };
 

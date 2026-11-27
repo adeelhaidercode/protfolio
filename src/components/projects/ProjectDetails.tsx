@@ -1,4 +1,4 @@
-import { Check } from "lucide-react";
+import { Check, Star } from "lucide-react";
 import { platformLabel, type Project } from "@/data/projects";
 import { site } from "@/data/site";
 import { Badge } from "@/components/ui/Badge";
@@ -23,7 +23,12 @@ export function ProjectDetails({
       <div className="p-6 pt-14 sm:p-10 sm:pt-16">
         <div className="flex flex-wrap items-center gap-2">
           <Badge tone="primary">{platformLabel[project.platform]}</Badge>
-          {project.featured && <Badge tone="warning">★ {site.projects.featuredLabel}</Badge>}
+          {project.featured && (
+            <Badge tone="warning">
+              <Star className="size-3 fill-current" aria-hidden />
+              {site.projects.featuredLabel}
+            </Badge>
+          )}
         </div>
         <Heading id={titleId} className="mt-4 text-[clamp(2rem,5vw,3rem)] font-bold">
           {project.title}

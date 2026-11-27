@@ -5,9 +5,11 @@
  */
 import { z } from "zod";
 import { techIcons, type TechIconKey } from "@/lib/tech-icons";
+import { uiIcons, type UiIconKey } from "@/lib/ui-icons";
 
 const iconKeys = Object.keys(techIcons) as [TechIconKey, ...TechIconKey[]];
 export const IconKey = z.enum(iconKeys);
+export const UiIconKeySchema = z.enum(Object.keys(uiIcons) as [UiIconKey, ...UiIconKey[]]);
 
 /** A URL, or "" / missing meaning "not available yet" (normalised to undefined). */
 const optionalUrl = z
@@ -40,7 +42,7 @@ export const ProfileSchema = z.object({
   photo: z.string().optional().transform((v) => v || undefined),
   knowsAbout: z.array(z.string()),
   stats: z.array(z.object({ value: z.number(), suffix: z.string().default(""), label: z.string() })),
-  funFacts: z.array(z.object({ emoji: z.string(), label: z.string() })),
+  funFacts: z.array(z.object({ icon: UiIconKeySchema, label: z.string() })),
   resumes: z
     .array(z.object({ id: z.string(), label: z.string(), description: z.string(), href: z.string().startsWith("/") }))
     .min(1),
@@ -68,7 +70,7 @@ export const SkillsSchema = z.object({
     z.object({
       id: z.string(),
       title: z.string(),
-      emoji: z.string(),
+      icon: UiIconKeySchema,
       blurb: z.string(),
       size: z.enum(["lg", "md"]),
       skills: z.array(
@@ -117,7 +119,6 @@ export const ProjectsSchema = z.object({
         admin: optionalUrl,
       }),
       cover: z.string().optional().transform((v) => v || undefined),
-      emoji: z.string(),
       accentColor: z.string().regex(/^#[0-9a-fA-F]{6}$/),
       featured: z.boolean(),
     }),
@@ -138,7 +139,6 @@ export const SiteSchema = z.object({
   }),
   hero: z.object({
     greeting: z.string(),
-    wave: z.string(),
     titlePrefix: z.string(),
     primaryCta: z.string(),
     primaryCtaTarget: SectionIdSchema,
